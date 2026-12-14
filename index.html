@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0">
+<title>LGS Kişisel Psikometrik Karne Portalı</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<style>
+  :root {
+    --navy: #0f172a;
+    --navy-mid: #1e3a8a;
+    --blue: #2563eb;
+    --blue-soft: #eff6ff;
+    --teal: #0d9488;
+    --teal-soft: #f0fdfa;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --red: #dc2626;
+    --red-soft: #fef2f2;
+    --ink: #1e293b;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --radius: 14px;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ==================== GİRİŞ EKRANI ==================== */
+  .login-wrap {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 14px;
+    background: linear-gradient(155deg, #0f172a 0%, #1e3a8a 55%, #0f766e 100%);
+  }
+  .login-card {
+    width: 100%;
+    max-width: 430px;
+    background: var(--card);
+    border-radius: 18px;
+    padding: 28px 24px 24px;
+    box-shadow: 0 22px 50px rgba(15, 23, 42, 0.35);
+  }
+  .login-badge {
+    display: inline-block;
+    background: var(--blue-soft);
+    color: var(--navy-mid);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .login-card h1 {
+    margin: 0 0 6px;
+    font-size: 22px;
+    color: var(--navy);
+    line-height: 1.25;
+  }
+  .login-card p.sub {
+    margin: 0 0 20px;
+    font-size: 13.5px;
+    color: var(--muted);
+  }
+  .field {
+    margin-bottom: 15px;
+  }
+  .field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .field input {
+    width: 100%;
+    padding: 13px 14px;
+    font-size: 16px;
+    border: 1.8px solid #cbd5e1;
+    border-radius: 10px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    background: #fff;
+  }
+  .field input.mono {
+    font-family: "Consolas", "SFMono-Regular", Menlo, monospace;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+  .field input:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+  }
+  .btn-primary {
+    width: 100%;
+    padding: 14px 16px;
+    border: none;
+    border-radius: 11px;
+    background: linear-gradient(135deg, var(--navy-mid), var(--blue));
+    color: #fff;
+    font-size: 15.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.1s, opacity 0.2s;
+  }
+  .btn-primary:active { transform: scale(0.99); }
+  .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+  .alert-err {
+    display: none;
+    margin-top: 14px;
+    padding: 11px 13px;
+    border-radius: 10px;
+    background: var(--red-soft);
+    border: 1px solid #fecaca;
+    color: #991b1b;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .security-note {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+
+  /* ==================== PORTAL ANA GÖRÜNÜM ==================== */
+  #portalApp { display: none; padding-bottom: 56px; }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--navy);
+    color: #fff;
+    padding: 10px 14px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.22);
+  }
+  .topbar-inner {
+    max-width: 920px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+  }
+  .stu-title {
+    font-size: 14.5px;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .stu-meta {
+    font-size: 12px;
+    color: #cbd5e1;
+  }
+  .topbar-pills {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .pill {
+    background: rgba(255, 255, 255, 0.13);
+    color: #f8fafc;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 4px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .pill.ready {
+    background: #059669;
+    color: #fff;
+  }
+  .topbar-btn {
+    border: 1px solid rgba(255,255,255,0.28);
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .topbar-btn:hover { background: rgba(255,255,255,0.2); }
+
+  .container {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 14px 10px 24px;
+  }
+
+  /* Zoom / Görünüm çubuğu */
+  .viewer-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 9px 12px;
+    margin-bottom: 12px;
+    font-size: 12.5px;
+  }
+  .zoom-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .zoom-btn {
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: var(--ink);
+    padding: 5px 11px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .zoom-btn:hover { background: #f8fafc; }
+
+  /* PDF Sayfa Kartları */
+  .pdf-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    align-items: center;
+  }
+  .pdf-page-card {
+    width: 100%;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.06);
+  }
+  .pdf-page-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 12px;
+    background: #f8fafc;
+    border-bottom: 1px solid var(--line);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .pdf-canvas-wrap {
+    width: 100%;
+    overflow-x: auto;
+    display: flex;
+    justify-content: center;
+    background: #fff;
+  }
+  .pdf-canvas-wrap canvas {
+    display: block;
+    height: auto;
+  }
+
+  /* ==================== ANKET BÖLÜMÜ ==================== */
+  .survey-section {
+    margin-top: 26px;
+    background: var(--card);
+    border: 1.5px solid #cbd5e1;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  }
+  .survey-header {
+    background: linear-gradient(135deg, var(--navy), var(--navy-mid));
+    color: #fff;
+    padding: 18px 20px;
+  }
+  .survey-header h2 {
+    margin: 0 0 4px;
+    font-size: 18px;
+  }
+  .survey-header p {
+    margin: 0;
+    font-size: 13px;
+    color: #cbd5e1;
+  }
+  .survey-body {
+    padding: 18px 16px 24px;
+  }
+
+  /* Kilit kutusu */
+  .lock-box {
+    background: var(--amber-soft);
+    border: 1.5px solid #f59e0b;
+    border-radius: 12px;
+    padding: 18px 16px;
+    text-align: center;
+  }
+  .lock-box h3 {
+    margin: 0 0 6px;
+    font-size: 16px;
+    color: #92400e;
+  }
+  .lock-box p {
+    margin: 0 0 10px;
+    font-size: 13.5px;
+    color: #78350f;
+  }
+  .lock-progress {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #92400e;
+  }
+  .lock-progress span {
+    background: rgba(245, 158, 11, 0.16);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .scale-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px;
+    background: var(--blue-soft);
+    border: 1px solid #bfdbfe;
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 12px;
+    color: #1e3a8a;
+    font-weight: 600;
+    margin-bottom: 18px;
+  }
+
+  .part-title {
+    margin: 22px 0 12px;
+    padding: 8px 12px;
+    border-left: 4px solid var(--blue);
+    background: #f8fafc;
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--navy);
+    border-radius: 0 8px 8px 0;
+  }
+  .part-title.part-b { border-left-color: var(--teal); }
+  .part-title.part-c { border-left-color: var(--amber); }
+
+  .q-card {
+    border: 1.2px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 13px;
+    margin-bottom: 12px;
+    background: #fff;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .q-card.missing {
+    border-color: var(--red);
+    background: var(--red-soft);
+  }
+  .q-text {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 0 0 11px;
+  }
+
+  /* Bölüm A: Her koç için satır */
+  .coach-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .coach-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+  }
+  .coach-row.missing-row {
+    border-color: var(--red);
+    background: #fee2e2;
+  }
+  .coach-label {
+    font-size: 13px;
+    font-weight: 800;
+    min-width: 66px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .coach-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .dot-A { background: #1d4ed8; }
+  .dot-B { background: #059669; }
+  .dot-C { background: #7e22ce; }
+  .dot-D { background: #d97706; }
+
+  .likert-pills {
+    display: flex;
+    gap: 6px;
+    flex: 1;
+    justify-content: flex-end;
+    min-width: 210px;
+  }
+  .likert-btn {
+    flex: 1;
+    max-width: 48px;
+    min-width: 38px;
+    height: 38px;
+    border-radius: 9px;
+    border: 1.5px solid #cbd5e1;
+    background: #fff;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.14s;
+  }
+  .likert-btn:hover { border-color: var(--blue); }
+  .likert-btn.active {
+    background: var(--blue);
+    border-color: var(--navy-mid);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.28);
+  }
+
+  /* Bölüm B tekli 1-5 */
+  .likert-wide {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 7px;
+  }
+  .likert-wide .likert-btn {
+    max-width: none;
+    height: 44px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.1;
+  }
+  .likert-wide .likert-btn small {
+    font-size: 9.5px;
+    font-weight: 600;
+    opacity: 0.85;
+  }
+
+  textarea.open-input {
+    width: 100%;
+    min-height: 96px;
+    padding: 12px;
+    font-size: 14.5px;
+    font-family: inherit;
+    border: 1.6px solid #cbd5e1;
+    border-radius: 10px;
+    resize: vertical;
+    outline: none;
+  }
+  textarea.open-input:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  }
+
+  /* İsteğe bağlı hata / itiraz bildirimi */
+  .issue-box {
+    margin-top: 14px;
+    border: 1.4px dashed #cbd5e1;
+    border-radius: 12px;
+    padding: 12px 14px;
+    background: #f8fafc;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .issue-box.active {
+    border-style: solid;
+    border-color: #f59e0b;
+    background: var(--amber-soft);
+  }
+  .issue-box.missing {
+    border-style: solid;
+    border-color: var(--red);
+    background: var(--red-soft);
+  }
+  .issue-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink);
+    user-select: none;
+  }
+  .issue-toggle input[type="checkbox"] {
+    width: 19px;
+    height: 19px;
+    accent-color: #d97706;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .issue-panel {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed #f59e0b;
+  }
+  .issue-sublabel {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #92400e;
+    margin-bottom: 7px;
+  }
+  .exam-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 11px;
+  }
+  .exam-chip {
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1.5px solid #d97706;
+    background: #fff;
+    color: #92400e;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.14s;
+  }
+  .exam-chip.selected {
+    background: #d97706;
+    color: #fff;
+  }
+
+  .submit-wrap {
+    margin-top: 18px;
+  }
+  .btn-submit {
+    width: 100%;
+    padding: 15px 18px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #059669, #0d9488);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(5, 150, 105, 0.28);
+  }
+  .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+
+  .thanks-box {
+    display: none;
+    background: var(--teal-soft);
+    border: 1.8px solid #14b8a6;
+    border-radius: 14px;
+    padding: 24px 18px;
+    text-align: center;
+  }
+  .thanks-box h3 {
+    margin: 0 0 8px;
+    font-size: 19px;
+    color: #0f766e;
+  }
+  .thanks-box p {
+    margin: 0;
+    font-size: 14px;
+    color: #115e59;
+  }
+
+  .hidden { display: none !important; }
+
+  @media (min-width: 640px) {
+    .container { padding: 18px 18px 32px; }
+    .survey-body { padding: 22px 24px 28px; }
+    .coach-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== 1. GİRİŞ EKRANI ==================== -->
+<section id="loginScreen" class="login-wrap">
+  <div class="login-card">
+    <span class="login-badge">LGS 1. DÖNÜT • GÜVENLİ ÖĞRENCİ PORTALI</span>
+    <h1>Kişisel Karne Girişi</h1>
+    <p class="sub">Öğretmeninin verdiği <b>Okul Numaranı</b> ve <b>6 haneli gizli PIN</b> kodunu girerek 6 sayfalık karneni açabilirsin.</p>
+
+    <form id="loginForm" autocomplete="off">
+      <div class="field">
+        <label for="inpNo">Okul Numarası</label>
+        <input id="inpNo" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="Örn: 601" required>
+      </div>
+      <div class="field">
+        <label for="inpPin">Gizli PIN (6 karakter)</label>
+        <input id="inpPin" class="mono" type="text" maxlength="8" placeholder="Örn: KR4827" required>
+      </div>
+      <button id="btnLogin" type="submit" class="btn-primary">Karnemi Şifresini Çözerek Aç</button>
+      <div id="loginErr" class="alert-err" role="alert"></div>
+    </form>
+
+    <div class="security-note">
+      <span>🔒</span>
+      <span>Karnen yalnızca senin PIN kodunla, doğrudan kendi cihazında (AES-256-GCM) çözülür. PIN kodunu başka kimseyle paylaşma.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 2. KARNE VE ANKET EKRANI ==================== -->
+<div id="portalApp">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <div class="stu-title" id="hdrName">Öğrenci Karnesi</div>
+        <div class="stu-meta" id="hdrMeta">Okul No: - • Şube: -</div>
+      </div>
+      <div class="topbar-pills">
+        <span class="pill" id="pillTimer">Aktif Okuma: 0 sn</span>
+        <span class="pill" id="pillPages">Sayfa: 0/6</span>
+        <a class="topbar-btn" href="#anketBolumu">Ankete İn</a>
+        <button type="button" class="topbar-btn" id="btnLogout">Çıkış</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="viewer-toolbar">
+      <span><b>6 Sayfalık Psikometrik Karne</b> — Aşağı kaydırarak tüm sayfaları incele</span>
+      <div class="zoom-group">
+        <button type="button" class="zoom-btn" id="btnZoomOut" title="Küçült">−</button>
+        <span id="zoomLabel" style="min-width:44px;text-align:center;font-weight:700;">100%</span>
+        <button type="button" class="zoom-btn" id="btnZoomIn" title="Büyüt">+</button>
+        <button type="button" class="zoom-btn" id="btnZoomFit" title="Ekrana sığdır">Sığdır</button>
+      </div>
+    </div>
+
+    <div id="pdfStatus" style="text-align:center;padding:18px;font-weight:600;color:#475569;">
+      Karne sayfaları hazırlanıyor...
+    </div>
+    <div id="pdfStack" class="pdf-stack"></div>
+
+    <!-- ==================== 3. GÖMÜLÜ DEĞERLENDİRME FORMU ==================== -->
+    <section id="anketBolumu" class="survey-section">
+      <div class="survey-header">
+        <h2>Kişiselleştirilmiş Geri Bildirim Değerlendirme Formu</h2>
+        <p>Karneni ve özellikle 6. sayfadaki 4 farklı yapay zekâ koçunun (Koç A, B, C, D) önerilerini inceledikten sonra aşağıdaki 8 maddeyi yanıtla.</p>
+      </div>
+
+      <div class="survey-body">
+        <!-- Kilitli durum -->
+        <div id="surveyLockBox" class="lock-box">
+          <h3>🔒 Önce karneni ve 6. sayfadaki koç önerilerini incele</h3>
+          <p>Değerlendirme formu, karnenin <b>6. sayfasını gördüğünde</b> veya toplam <b>30 saniye aktif okuma</b> yaptığında otomatik açılacaktır.</p>
+          <div class="lock-progress">
+            <span id="lockTimeInfo">Aktif okuma: 0 / 30 sn</span>
+            <span id="lockPage6Info">6. sayfa: Henüz görülmedi</span>
+          </div>
+        </div>
+
+        <!-- Mükerrer gönderim engeli / Teşekkür ekranı -->
+        <div id="surveyThanksBox" class="thanks-box">
+          <h3>✅ Değerlendirmen kaydedildi, teşekkürler!</h3>
+          <p id="thanksSub">Yanıtların güvenle kaydedildi. Yukarıdaki 6 sayfalık karneni istediğin kadar incelemeye devam edebilirsin.</p>
+        </div>
+
+        <!-- Aktif anket formu -->
+        <form id="surveyForm" class="hidden" novalidate>
+          <div class="scale-legend">
+            <span><b>1</b> = Hiç Katılmıyorum</span>
+            <span><b>2</b> = Katılmıyorum</span>
+            <span><b>3</b> = Kararsızım</span>
+            <span><b>4</b> = Katılıyorum</span>
+            <span><b>5</b> = Tamamen Katılıyorum</span>
+          </div>
+
+          <div class="part-title">Bölüm A — Kör Geri Bildirim Kalibrasyonu (Koç A, B, C ve D'yi Ayrı Ayrı Puanla)</div>
+          <div id="partAContainer"></div>
+
+          <div class="part-title part-b">Bölüm B — Tanısal Karne ve Hata Farkındalığı</div>
+          <div id="partBContainer"></div>
+
+          <div class="part-title part-c">Bölüm C — Açık Uçlu Görüş</div>
+          <div class="q-card" id="cardC8">
+            <p class="q-text">8. Bu rapordan sonra çalışma yönteminde değiştirmeyi düşündüğün ilk şey nedir?</p>
+            <textarea id="c8Input" class="open-input" maxlength="1000" placeholder="Kısa ve net şekilde kendi cümlelerinle yaz..."></textarea>
+          </div>
+
+          <div class="issue-box" id="issueBox">
+            <label class="issue-toggle" for="chkIssue">
+              <input type="checkbox" id="chkIssue">
+              <span>Karnemde bir net/sonuç hatası olduğunu düşünüyorum (isteğe bağlı)</span>
+            </label>
+            <div id="issuePanel" class="issue-panel hidden">
+              <div class="issue-sublabel">Hangi denemede fark gördün? (Birden fazla seçebilirsin)</div>
+              <div class="exam-chips" id="issueExamChips">
+                <button type="button" class="exam-chip" data-exam="D1">D1</button>
+                <button type="button" class="exam-chip" data-exam="D2">D2</button>
+                <button type="button" class="exam-chip" data-exam="D3">D3</button>
+                <button type="button" class="exam-chip" data-exam="D4">D4</button>
+                <button type="button" class="exam-chip" data-exam="D5">D5</button>
+                <button type="button" class="exam-chip" data-exam="Genel">Genel</button>
+              </div>
+              <div class="issue-sublabel">Kısa açıklama:</div>
+              <textarea id="issueDesc" class="open-input" style="min-height:74px;" maxlength="600" placeholder="Hangi derste veya sayıda fark gördüğünü kısaca yaz..."></textarea>
+            </div>
+          </div>
+
+          <div id="surveyErr" class="alert-err" role="alert"></div>
+
+          <div class="submit-wrap">
+            <button id="btnSubmitSurvey" type="submit" class="btn-submit">Değerlendirmemi Gönder</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+// ============================================================================
+// GOOGLE APPS SCRIPT WEB APP URL (KURULUM_REHBERI.md ADIM 2 SONRASI YAPIŞTIR)
+// ============================================================================
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw3PBmARr4lISUddwAkJUQ-JNDnRf6tHPKPKUhc62vR0bQ6MCYRVb-JDBsTQWDx-6T0/exec";
+
+// PDF.js worker ayarı
+if (window.pdfjsLib) {
+  pdfjsLib.GlobalWorkerOptions.workerSrc =
+    "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+}
+
+// ==================== ANKET MADDELERİ (BİREBİR 8 MADDE) ====================
+const PART_A_ITEMS = [
+  { key: "A1", num: 1, text: "Önerilerin dili benim için açık ve anlaşılırdı." },
+  { key: "A2", num: 2, text: "Yorumlar genel geçer değil, doğrudan benim sınav verilerime özeldi." },
+  { key: "A3", num: 3, text: "Verilen çalışma önerilerini günlük programıma uygulayabilirim." },
+  { key: "A4", num: 4, text: "Bu geri bildirim çalışma motivasyonumu artırdı." }
+];
+const COACHES = ["A", "B", "C", "D"];
+
+const PART_B_ITEMS = [
+  { key: "B5_HataFarkindalik", num: 5, text: "Karne sayesinde hangi tür hataları (dikkat, işlem, yorum, konu eksiği) daha çok yaptığımı fark ettim." },
+  { key: "B6_Oncelik", num: 6, text: "Hangi ders ve kazanımlara öncelik vermem gerektiğini daha net görebiliyorum." },
+  { key: "B7_Ozguven", num: 7, text: "Önceki sınavlarda yapamayıp sonradan başardığım alanları görmek özgüvenimi artırdı." }
+];
+
+const SCALE_SHORT = ["Hiç", "Katılm.", "Kararsız", "Katıl.", "Tamamen"];
+
+// ==================== UYGULAMA DURUMU ====================
+const state = {
+  student: null,          // { no, ad, sube, grup, dosya }
+  pdfDoc: null,
+  zoomFactor: 1.0,
+  totalActiveSec: 0,
+  pageSec: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 },
+  pageRatios: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 },
+  seenPages: new Set(),
+  unlocked: false,
+  submitted: false,
+  lastSentTotalSec: 0,
+  tickTimer: null,
+  syncTimer: null,
+  observer: null,
+  answers: {},            // A1_KocA..A4_KocD, B5_HataFarkindalik..B7_Ozguven
+  issueExams: new Set()   // D1..D5, Genel
+};
+
+// ==================== YARDIMCILAR ====================
+function getDeviceInfo() {
+  const ua = navigator.userAgent || "";
+  const isTablet = /iPad|Tablet|PlayBook/i.test(ua) || (navigator.maxTouchPoints > 1 && /Macintosh/i.test(ua));
+  const isMobile = /Android|iPhone|iPod|Mobile/i.test(ua);
+  const kind = isTablet ? "Tablet" : (isMobile ? "Mobil" : "Bilgisayar");
+  const os = /Android/i.test(ua) ? "Android"
+    : /iPhone|iPad|iPod/i.test(ua) ? "iOS"
+    : /Windows/i.test(ua) ? "Windows"
+    : /Mac/i.test(ua) ? "macOS" : "Diğer";
+  return `${kind} (${os})`;
+}
+
+function showLoginError(msg) {
+  const el = document.getElementById("loginErr");
+  el.textContent = msg;
+  el.style.display = "block";
+}
+
+function hideLoginError() {
+  const el = document.getElementById("loginErr");
+  el.style.display = "none";
+}
+
+function isAppsScriptConfigured() {
+  return APPS_SCRIPT_URL && APPS_SCRIPT_URL !== "BURAYA_YAPISTIR" && /^https?:\/\//i.test(APPS_SCRIPT_URL);
+}
+
+// ==================== WEB CRYPTO API ÇÖZME (PBKDF2 + AES-256-GCM) ====================
+async function decryptEncFile(okulNo, pin, arrayBuffer) {
+  if (!window.crypto || !window.crypto.subtle) {
+    throw new Error("NO_SUBTLE");
+  }
+  const bytes = new Uint8Array(arrayBuffer);
+  if (bytes.length < 52) throw new Error("BAD_FORMAT");
+
+  const magic = String.fromCharCode(bytes[0], bytes[1], bytes[2], bytes[3]);
+  if (magic !== "LGS1") throw new Error("BAD_FORMAT");
+
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const iterations = view.getUint32(4, false);
+  const salt = bytes.slice(8, 24);
+  const iv = bytes.slice(24, 36);
+  const ciphertext = bytes.slice(36);
+
+  const enc = new TextEncoder();
+  const baseKey = await crypto.subtle.importKey(
+    "raw",
+    enc.encode(`${okulNo}:${pin}`),
+    "PBKDF2",
+    false,
+    ["deriveKey"]
+  );
+  const aesKey = await crypto.subtle.deriveKey(
+    { name: "PBKDF2", salt, iterations, hash: "SHA-256" },
+    baseKey,
+    { name: "AES-GCM", length: 256 },
+    false,
+    ["decrypt"]
+  );
+
+  const plainBuf = await crypto.subtle.decrypt(
+    { name: "AES-GCM", iv, additionalData: enc.encode(`LGS1:${okulNo}`) },
+    aesKey,
+    ciphertext
+  );
+
+  const plain = new Uint8Array(plainBuf);
+  const pView = new DataView(plain.buffer, plain.byteOffset, plain.byteLength);
+  const metaLen = pView.getUint32(0, false);
+  const metaJson = new TextDecoder("utf-8").decode(plain.slice(4, 4 + metaLen));
+  const meta = JSON.parse(metaJson);
+  const pdfBytes = plain.slice(4 + metaLen);
+  return { meta, pdfBytes };
+}
+
+// ==================== PDF.JS RENDER ====================
+async function renderAllPages() {
+  const stack = document.getElementById("pdfStack");
+  const status = document.getElementById("pdfStatus");
+  stack.innerHTML = "";
+  status.style.display = "block";
+  status.textContent = "Karne sayfaları yükleniyor...";
+
+  const totalPages = state.pdfDoc.numPages;
+  const containerW = Math.max(300, Math.min(880, stack.clientWidth || window.innerWidth - 24));
+  const dpr = Math.min(window.devicePixelRatio || 1, 2.2);
+
+  for (let pNum = 1; pNum <= totalPages; pNum++) {
+    const page = await state.pdfDoc.getPage(pNum);
+    const baseVp = page.getViewport({ scale: 1 });
+    const cssScale = (containerW / baseVp.width) * state.zoomFactor;
+    const viewport = page.getViewport({ scale: cssScale });
+
+    const card = document.createElement("article");
+    card.className = "pdf-page-card";
+    card.dataset.page = String(pNum);
+
+    const head = document.createElement("div");
+    head.className = "pdf-page-head";
+    head.innerHTML = `<span>Sayfa ${pNum} / ${totalPages}</span><span>${pNum === 6 ? "4 Model Kör Kalibrasyon Paneli" : "Psikometrik Karne"}</span>`;
+
+    const wrap = document.createElement("div");
+    wrap.className = "pdf-canvas-wrap";
+
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.floor(viewport.width * dpr);
+    canvas.height = Math.floor(viewport.height * dpr);
+    canvas.style.width = `${Math.floor(viewport.width)}px`;
+    canvas.style.height = `${Math.floor(viewport.height)}px`;
+
+    wrap.appendChild(canvas);
+    card.appendChild(head);
+    card.appendChild(wrap);
+    stack.appendChild(card);
+
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    await page.render({ canvasContext: ctx, viewport }).promise;
+  }
+
+  status.style.display = "none";
+  document.getElementById("zoomLabel").textContent = `${Math.round(state.zoomFactor * 100)}%`;
+  setupPageObserver();
+}
+
+// ==================== OKUMA SÜRESİ VE GÖRÜNÜRLÜK TAKİBİ ====================
+function setupPageObserver() {
+  if (state.observer) state.observer.disconnect();
+  const cards = document.querySelectorAll(".pdf-page-card");
+  state.observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        const p = Number(entry.target.dataset.page);
+        if (!p) return;
+        state.pageRatios[p] = entry.isIntersecting ? entry.intersectionRatio : 0;
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.30) {
+          state.seenPages.add(p);
+        }
+      });
+      updateReadingUI();
+    },
+    { threshold: [0, 0.15, 0.30, 0.50, 0.75, 1.0] }
+  );
+  cards.forEach((c) => state.observer.observe(c));
+}
+
+function getDominantVisiblePage() {
+  let bestPage = 0;
+  let bestRatio = 0;
+  for (let p = 1; p <= 6; p++) {
+    if (state.pageRatios[p] > bestRatio) {
+      bestRatio = state.pageRatios[p];
+      bestPage = p;
+    }
+  }
+  return bestRatio >= 0.15 ? bestPage : 0;
+}
+
+function updateReadingUI() {
+  document.getElementById("pillTimer").textContent = `Aktif Okuma: ${state.totalActiveSec} sn`;
+  const seenCount = state.seenPages.size;
+  const pillPages = document.getElementById("pillPages");
+  pillPages.textContent = `Sayfa: ${seenCount}/6`;
+  if (seenCount >= 6) pillPages.classList.add("ready");
+
+  const lockTime = document.getElementById("lockTimeInfo");
+  const lockP6 = document.getElementById("lockPage6Info");
+  if (lockTime) lockTime.textContent = `Aktif okuma: ${Math.min(state.totalActiveSec, 30)} / 30 sn`;
+  if (lockP6) lockP6.textContent = state.seenPages.has(6) ? "6. sayfa: Görüldü ✓" : "6. sayfa: Henüz görülmedi";
+
+  if (!state.unlocked && (state.seenPages.has(6) || state.totalActiveSec >= 30)) {
+    state.unlocked = true;
+    refreshSurveyVisibility();
+  }
+}
+
+function startTracking() {
+  stopTracking();
+  state.tickTimer = setInterval(() => {
+    if (!state.student) return;
+    if (document.visibilityState !== "visible") return;
+    state.totalActiveSec += 1;
+    const p = getDominantVisiblePage();
+    if (p >= 1 && p <= 6) {
+      state.pageSec[p] += 1;
+    }
+    updateReadingUI();
+  }, 1000);
+
+  // Her 30 saniyede bir aktif okuma logu gönder
+  state.syncTimer = setInterval(() => {
+    if (!state.student) return;
+    if (document.visibilityState === "visible" && state.totalActiveSec > state.lastSentTotalSec) {
+      sendReadingLog(false);
+    }
+  }, 30000);
+}
+
+function stopTracking() {
+  if (state.tickTimer) clearInterval(state.tickTimer);
+  if (state.syncTimer) clearInterval(state.syncTimer);
+  state.tickTimer = null;
+  state.syncTimer = null;
+}
+
+function buildReadingPayload() {
+  return {
+    type: "okuma",
+    Ogrenci_No: state.student.no,
+    Cihaz: getDeviceInfo(),
+    Toplam_Aktif_Sn: state.totalActiveSec,
+    S1_Sn: state.pageSec[1],
+    S2_Sn: state.pageSec[2],
+    S3_Sn: state.pageSec[3],
+    S4_Sn: state.pageSec[4],
+    S5_Sn: state.pageSec[5],
+    S6_Sn: state.pageSec[6],
+    Gorulen_Sayfa_Sayisi: state.seenPages.size
+  };
+}
+
+function sendReadingLog(useBeacon) {
+  if (!state.student || !isAppsScriptConfigured()) return;
+  if (state.totalActiveSec <= 0) return;
+
+  const bodyStr = JSON.stringify(buildReadingPayload());
+  state.lastSentTotalSec = state.totalActiveSec;
+
+  if (useBeacon && navigator.sendBeacon) {
+    try {
+      const blob = new Blob([bodyStr], { type: "text/plain;charset=UTF-8" });
+      const ok = navigator.sendBeacon(APPS_SCRIPT_URL, blob);
+      if (ok) return;
+    } catch (_) {}
+  }
+
+  try {
+    fetch(APPS_SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      keepalive: true,
+      headers: { "Content-Type": "text/plain;charset=UTF-8" },
+      body: bodyStr
+    }).catch(() => {});
+  } catch (_) {}
+}
+
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "hidden" && state.student && state.totalActiveSec > state.lastSentTotalSec) {
+    sendReadingLog(true);
+  }
+});
+
+window.addEventListener("pagehide", () => {
+  if (state.student && state.totalActiveSec > state.lastSentTotalSec) {
+    sendReadingLog(true);
+  }
+});
+
+// ==================== ANKET FORMU OLUŞTURMA ====================
+function buildSurveyUI() {
+  const partA = document.getElementById("partAContainer");
+  partA.innerHTML = "";
+  PART_A_ITEMS.forEach((item) => {
+    const card = document.createElement("div");
+    card.className = "q-card";
+    card.id = `card_${item.key}`;
+    let rowsHtml = `<p class="q-text">${item.num}. ${item.text}</p><div class="coach-grid">`;
+    COACHES.forEach((ch) => {
+      const fieldKey = `${item.key}_Koc${ch}`;
+      rowsHtml += `
+        <div class="coach-row" id="row_${fieldKey}">
+          <span class="coach-label"><span class="coach-dot dot-${ch}"></span>Koç ${ch}</span>
+          <div class="likert-pills" role="radiogroup" aria-label="Madde ${item.num} Koç ${ch}">
+            ${[1, 2, 3, 4, 5].map((v) =>
+              `<button type="button" class="likert-btn" data-field="${fieldKey}" data-val="${v}">${v}</button>`
+            ).join("")}
+          </div>
+        </div>`;
+    });
+    rowsHtml += `</div>`;
+    card.innerHTML = rowsHtml;
+    partA.appendChild(card);
+  });
+
+  const partB = document.getElementById("partBContainer");
+  partB.innerHTML = "";
+  PART_B_ITEMS.forEach((item) => {
+    const card = document.createElement("div");
+    card.className = "q-card";
+    card.id = `card_${item.key}`;
+    card.innerHTML = `
+      <p class="q-text">${item.num}. ${item.text}</p>
+      <div class="likert-wide" role="radiogroup" aria-label="Madde ${item.num}">
+        ${[1, 2, 3, 4, 5].map((v) =>
+          `<button type="button" class="likert-btn" data-field="${item.key}" data-val="${v}">
+             <span>${v}</span><small>${SCALE_SHORT[v - 1]}</small>
+           </button>`
+        ).join("")}
+      </div>`;
+    partB.appendChild(card);
+  });
+
+  // İsteğe bağlı hata/itiraz bildirimi kutusunu sıfırla
+  const chkIssue = document.getElementById("chkIssue");
+  const issuePanel = document.getElementById("issuePanel");
+  const issueBox = document.getElementById("issueBox");
+  const issueDesc = document.getElementById("issueDesc");
+  if (chkIssue) chkIssue.checked = false;
+  if (issuePanel) issuePanel.classList.add("hidden");
+  if (issueBox) issueBox.classList.remove("active", "missing");
+  if (issueDesc) issueDesc.value = "";
+  document.querySelectorAll("#issueExamChips .exam-chip").forEach((c) => c.classList.remove("selected"));
+  state.issueExams = new Set();
+}
+
+document.getElementById("surveyForm").addEventListener("click", (e) => {
+  const chip = e.target.closest(".exam-chip");
+  if (chip) {
+    const ex = chip.dataset.exam;
+    if (state.issueExams.has(ex)) {
+      state.issueExams.delete(ex);
+      chip.classList.remove("selected");
+    } else {
+      state.issueExams.add(ex);
+      chip.classList.add("selected");
+    }
+    document.getElementById("issueBox").classList.remove("missing");
+    return;
+  }
+  const btn = e.target.closest(".likert-btn");
+  if (!btn) return;
+  const field = btn.dataset.field;
+  const val = Number(btn.dataset.val);
+  state.answers[field] = val;
+
+  const group = btn.parentElement;
+  group.querySelectorAll(".likert-btn").forEach((b) => b.classList.remove("active"));
+  btn.classList.add("active");
+
+  const rowEl = document.getElementById(`row_${field}`);
+  if (rowEl) rowEl.classList.remove("missing-row");
+  const cardEl = btn.closest(".q-card");
+  if (cardEl) cardEl.classList.remove("missing");
+});
+
+document.getElementById("chkIssue").addEventListener("change", (e) => {
+  const checked = e.target.checked;
+  const panel = document.getElementById("issuePanel");
+  const box = document.getElementById("issueBox");
+  panel.classList.toggle("hidden", !checked);
+  box.classList.toggle("active", checked);
+  box.classList.remove("missing");
+});
+
+function getSubmitStorageKey(no) {
+  return `lgs_anket_gonderildi_v1_${no}`;
+}
+
+function refreshSurveyVisibility() {
+  const lockBox = document.getElementById("surveyLockBox");
+  const form = document.getElementById("surveyForm");
+  const thanks = document.getElementById("surveyThanksBox");
+
+  if (state.submitted) {
+    lockBox.classList.add("hidden");
+    form.classList.add("hidden");
+    thanks.style.display = "block";
+    return;
+  }
+
+  thanks.style.display = "none";
+  if (state.unlocked) {
+    lockBox.classList.add("hidden");
+    form.classList.remove("hidden");
+  } else {
+    lockBox.classList.remove("hidden");
+    form.classList.add("hidden");
+  }
+}
+
+document.getElementById("surveyForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (!state.student || state.submitted) return;
+
+  const errEl = document.getElementById("surveyErr");
+  errEl.style.display = "none";
+
+  let firstMissingEl = null;
+
+  // Bölüm A (16 sütun) kontrolü
+  for (const item of PART_A_ITEMS) {
+    for (const ch of COACHES) {
+      const fk = `${item.key}_Koc${ch}`;
+      if (!state.answers[fk]) {
+        const rowEl = document.getElementById(`row_${fk}`);
+        if (rowEl) rowEl.classList.add("missing-row");
+        if (!firstMissingEl) firstMissingEl = rowEl || document.getElementById(`card_${item.key}`);
+      }
+    }
+  }
+
+  // Bölüm B (3 sütun) kontrolü
+  for (const item of PART_B_ITEMS) {
+    if (!state.answers[item.key]) {
+      const cardEl = document.getElementById(`card_${item.key}`);
+      if (cardEl) cardEl.classList.add("missing");
+      if (!firstMissingEl) firstMissingEl = cardEl;
+    }
+  }
+
+  // Bölüm C (1 açık uçlu) kontrolü
+  const c8Val = document.getElementById("c8Input").value.trim();
+  if (c8Val.length < 3) {
+    const c8Card = document.getElementById("cardC8");
+    c8Card.classList.add("missing");
+    if (!firstMissingEl) firstMissingEl = c8Card;
+  } else {
+    document.getElementById("cardC8").classList.remove("missing");
+  }
+
+  // İsteğe bağlı hata bildirimi kontrolü (yalnızca işaretliyse)
+  const hasIssue = document.getElementById("chkIssue").checked;
+  const issueExamsOrder = ["D1", "D2", "D3", "D4", "D5", "Genel"].filter((x) => state.issueExams.has(x));
+  const issueDescVal = document.getElementById("issueDesc").value.trim();
+  const issueBoxEl = document.getElementById("issueBox");
+  if (hasIssue && issueExamsOrder.length === 0 && issueDescVal.length < 2) {
+    issueBoxEl.classList.add("missing");
+    if (!firstMissingEl) firstMissingEl = issueBoxEl;
+  } else {
+    issueBoxEl.classList.remove("missing");
+  }
+
+  if (firstMissingEl) {
+    errEl.textContent = "Lütfen kırmızı ile işaretlenen eksik maddelerin tamamını yanıtla.";
+    errEl.style.display = "block";
+    firstMissingEl.scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+
+  const issueDenemelerStr = hasIssue ? issueExamsOrder.join(", ") : "";
+  const issueDetayStr = hasIssue
+    ? (issueDenemelerStr && issueDescVal
+        ? `[${issueDenemelerStr}] ${issueDescVal}`
+        : (issueDescVal || `[${issueDenemelerStr}]`))
+    : "";
+
+  const btn = document.getElementById("btnSubmitSurvey");
+  btn.disabled = true;
+  btn.textContent = "Kaydediliyor...";
+
+  const payload = {
+    type: "anket",
+    Ogrenci_No: state.student.no,
+    Sube: state.student.sube,
+    A1_KocA: state.answers.A1_KocA,
+    A1_KocB: state.answers.A1_KocB,
+    A1_KocC: state.answers.A1_KocC,
+    A1_KocD: state.answers.A1_KocD,
+    A2_KocA: state.answers.A2_KocA,
+    A2_KocB: state.answers.A2_KocB,
+    A2_KocC: state.answers.A2_KocC,
+    A2_KocD: state.answers.A2_KocD,
+    A3_KocA: state.answers.A3_KocA,
+    A3_KocB: state.answers.A3_KocB,
+    A3_KocC: state.answers.A3_KocC,
+    A3_KocD: state.answers.A3_KocD,
+    A4_KocA: state.answers.A4_KocA,
+    A4_KocB: state.answers.A4_KocB,
+    A4_KocC: state.answers.A4_KocC,
+    A4_KocD: state.answers.A4_KocD,
+    B5_HataFarkindalik: state.answers.B5_HataFarkindalik,
+    B6_Oncelik: state.answers.B6_Oncelik,
+    B7_Ozguven: state.answers.B7_Ozguven,
+    C8_IlkDegisiklik: c8Val,
+    Anket_Anindaki_Okuma_Sn: state.totalActiveSec,
+    Hata_Bildirimi: hasIssue ? "Var" : "Yok",
+    Hata_Denemeler: issueDenemelerStr,
+    Hata_Aciklama: hasIssue ? issueDescVal : "",
+    Hata_Detayi: issueDetayStr
+  };
+
+  try {
+    if (isAppsScriptConfigured()) {
+      await fetch(APPS_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        keepalive: true,
+        headers: { "Content-Type": "text/plain;charset=UTF-8" },
+        body: JSON.stringify(payload)
+      });
+      // Anlık okuma logunu da gönder
+      sendReadingLog(false);
+    } else {
+      console.warn("APPS_SCRIPT_URL henüz ayarlanmamış; test modunda yerel kaydedildi.", payload);
+    }
+
+    state.submitted = true;
+    try {
+      localStorage.setItem(getSubmitStorageKey(state.student.no), new Date().toISOString());
+    } catch (_) {}
+
+    refreshSurveyVisibility();
+    document.getElementById("surveyThanksBox").scrollIntoView({ behavior: "smooth", block: "center" });
+  } catch (err) {
+    btn.disabled = false;
+    btn.textContent = "Değerlendirmemi Gönder";
+    errEl.textContent = "Bağlantı hatası oluştu. İnternetini kontrol edip tekrar dene.";
+    errEl.style.display = "block";
+  }
+});
+
+// ==================== GİRİŞ / ÇIKIŞ VE ZOOM ====================
+document.getElementById("loginForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  hideLoginError();
+
+  const okulNo = document.getElementById("inpNo").value.replace(/\D/g, "").trim();
+  const pin = document.getElementById("inpPin").value.replace(/[\s-]/g, "").toUpperCase();
+
+  if (!okulNo || pin.length !== 6) {
+    showLoginError("Lütfen geçerli bir Okul Numarası ve 6 karakterli PIN kodunu gir.");
+    return;
+  }
+
+  const btn = document.getElementById("btnLogin");
+  btn.disabled = true;
+  btn.textContent = "Şifre çözülüyor...";
+
+  try {
+    const resp = await fetch(`./data/${encodeURIComponent(okulNo)}.enc`, { cache: "no-store" });
+    if (!resp.ok) {
+      throw new Error(resp.status === 404 ? "NOT_FOUND" : `HTTP_${resp.status}`);
+    }
+    const encBuf = await resp.arrayBuffer();
+    const { meta, pdfBytes } = await decryptEncFile(okulNo, pin, encBuf);
+
+    state.student = meta;
+    state.totalActiveSec = 0;
+    state.pageSec = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 };
+    state.pageRatios = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 };
+    state.seenPages = new Set();
+    state.unlocked = false;
+    state.lastSentTotalSec = 0;
+    state.answers = {};
+    state.zoomFactor = 1.0;
+
+    try {
+      state.submitted = Boolean(localStorage.getItem(getSubmitStorageKey(meta.no)));
+    } catch (_) {
+      state.submitted = false;
+    }
+
+    document.getElementById("hdrName").textContent = meta.ad;
+    document.getElementById("hdrMeta").textContent = `Okul No: ${meta.no}  •  Şube: ${meta.sube}`;
+
+    document.getElementById("loginScreen").style.display = "none";
+    document.getElementById("portalApp").style.display = "block";
+
+    buildSurveyUI();
+    refreshSurveyVisibility();
+    updateReadingUI();
+
+    if (!window.pdfjsLib) {
+      throw new Error("PDFJS_MISSING");
+    }
+    state.pdfDoc = await pdfjsLib.getDocument({ data: pdfBytes }).promise;
+    await renderAllPages();
+    startTracking();
+  } catch (err) {
+    document.getElementById("portalApp").style.display = "none";
+    document.getElementById("loginScreen").style.display = "flex";
+    const msg = String(err && err.message || "");
+    if (msg === "NOT_FOUND") {
+      showLoginError("Bu okul numarasına ait karne bulunamadı. Okul numaranı kontrol et.");
+    } else if (msg === "NO_SUBTLE") {
+      showLoginError("Güvenli şifre çözme (HTTPS) gerekiyor. Lütfen sayfayı portal bağlantısından (https://...) aç.");
+    } else if (msg === "PDFJS_MISSING") {
+      showLoginError("PDF görüntüleyici yüklenemedi. İnternet bağlantını kontrol edip sayfayı yenile.");
+    } else {
+      showLoginError("PIN kodu hatalı veya dosya çözülemedi. Kartındaki 6 haneli PIN'i tekrar kontrol et.");
+    }
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Karnemi Şifresini Çözerek Aç";
+  }
+});
+
+document.getElementById("btnLogout").addEventListener("click", () => {
+  if (state.student && state.totalActiveSec > state.lastSentTotalSec) {
+    sendReadingLog(true);
+  }
+  stopTracking();
+  if (state.observer) state.observer.disconnect();
+  state.student = null;
+  state.pdfDoc = null;
+  document.getElementById("pdfStack").innerHTML = "";
+  document.getElementById("inpPin").value = "";
+  document.getElementById("portalApp").style.display = "none";
+  document.getElementById("loginScreen").style.display = "flex";
+});
+
+document.getElementById("btnZoomIn").addEventListener("click", () => {
+  if (!state.pdfDoc) return;
+  state.zoomFactor = Math.min(1.8, +(state.zoomFactor + 0.15).toFixed(2));
+  renderAllPages();
+});
+document.getElementById("btnZoomOut").addEventListener("click", () => {
+  if (!state.pdfDoc) return;
+  state.zoomFactor = Math.max(0.7, +(state.zoomFactor - 0.15).toFixed(2));
+  renderAllPages();
+});
+document.getElementById("btnZoomFit").addEventListener("click", () => {
+  if (!state.pdfDoc) return;
+  state.zoomFactor = 1.0;
+  renderAllPages();
+});
+</script>
+</body>
+</html>
