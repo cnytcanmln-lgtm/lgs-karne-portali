@@ -603,6 +603,386 @@
     .survey-body { padding: 22px 24px 28px; }
     .coach-grid { grid-template-columns: repeat(2, 1fr); }
   }
+
+  /* ==================== ŞARTLI & GÖRÜNMEZ V2 GEÇİŞ ARAYÜZÜ ==================== */
+  #btnTopV2 {
+    display: none;
+    background: linear-gradient(135deg, #059669, #0d9488);
+    border-color: rgba(255,255,255,0.38);
+    font-weight: 800;
+    box-shadow: 0 2px 10px rgba(5, 150, 105, 0.35);
+  }
+  #btnTopV2.visible { display: inline-flex; align-items: center; gap: 5px; }
+  #v2ReadyBanner {
+    display: none;
+    margin-bottom: 14px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #ecfdf5 0%, #f0fdfa 55%, #eff6ff 100%);
+    border: 1.5px solid #34d399;
+    box-shadow: 0 6px 20px rgba(13, 148, 136, 0.14);
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  #v2ReadyBanner.visible { display: flex; }
+  .v2-banner-copy { flex: 1; min-width: 220px; }
+  .v2-banner-copy strong { display: block; font-size: 15px; color: #065f46; margin-bottom: 2px; }
+  .v2-banner-copy span { font-size: 12.5px; color: #334155; }
+  .v2-open-btn {
+    border: none;
+    border-radius: 11px;
+    padding: 11px 16px;
+    background: linear-gradient(135deg, #059669, #0f766e);
+    color: #fff;
+    font-size: 13.5px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(5, 150, 105, 0.3);
+    transition: transform 0.12s, opacity 0.2s;
+  }
+  .v2-open-btn:active { transform: scale(0.98); }
+  .v2-open-btn:disabled { opacity: 0.65; cursor: wait; }
+
+  /* ==================== BÜYÜK MERKEZ V2 KUTLAMA MODALI (GÖREV 2) ==================== */
+  #v2UnlockModal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10050;
+    background: rgba(15, 23, 42, 0.72);
+    backdrop-filter: blur(4px);
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  #v2UnlockModal.open { display: flex; }
+  .v2-modal-card {
+    width: 100%;
+    max-width: 500px;
+    background: #ffffff;
+    border-radius: 22px;
+    padding: 28px 24px 24px;
+    text-align: center;
+    box-shadow: 0 28px 65px rgba(15, 23, 42, 0.45);
+    border: 2px solid #34d399;
+    animation: v2ModalPop 0.24s ease-out;
+  }
+  @keyframes v2ModalPop {
+    from { opacity: 0; transform: scale(0.93) translateY(10px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .v2-modal-badge {
+    display: inline-block;
+    background: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #6ee7b7;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  .v2-modal-card h2 {
+    margin: 0 0 10px;
+    font-size: 22px;
+    line-height: 1.28;
+    color: #0f172a;
+  }
+  .v2-modal-card p {
+    margin: 0 0 22px;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: #475569;
+  }
+  .v2-modal-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .v2-modal-primary {
+    width: 100%;
+    border: none;
+    border-radius: 13px;
+    padding: 15px 18px;
+    background: linear-gradient(135deg, #059669, #0f766e);
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 8px 22px rgba(5, 150, 105, 0.35);
+    transition: transform 0.12s, opacity 0.2s;
+  }
+  .v2-modal-primary:active { transform: scale(0.99); }
+  .v2-modal-primary:disabled { opacity: 0.65; cursor: wait; }
+  .v2-modal-secondary {
+    width: 100%;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 11px 16px;
+    background: #f8fafc;
+    color: #334155;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .v2-modal-secondary:hover { background: #f1f5f9; }
+
+  /* ==================== V2 FULLSCREEN OVERLAY ==================== */
+  #v2Overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #f8fafc;
+    flex-direction: column;
+  }
+  #v2Overlay.open { display: flex; }
+  .v2-overlay-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 14px;
+    background: linear-gradient(135deg, #0f172a, #1e3a5f);
+    color: #fff;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.25);
+    flex-shrink: 0;
+    flex-wrap: wrap;
+  }
+  .v2-overlay-bar.ghost-bar {
+    background: linear-gradient(135deg, #c2410c 0%, #9a3412 42%, #0f172a 100%);
+    border-bottom: 2px solid #fb923c;
+  }
+  .v2-overlay-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .v2-bar-btn {
+    border: 1px solid rgba(255,255,255,0.35);
+    background: rgba(255,255,255,0.14);
+    color: #fff;
+    border-radius: 9px;
+    padding: 7px 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .v2-bar-btn:hover { background: rgba(255,255,255,0.24); }
+  #v2Frame {
+    flex: 1;
+    width: 100%;
+    border: none;
+    background: #f8fafc;
+  }
+
+  /* ==================== HAYALET MOD SABİT ÜST ŞERİT (V1 İÇİN) ==================== */
+  #ghostTopBar {
+    display: none;
+    position: sticky;
+    top: 0;
+    z-index: 120;
+    background: linear-gradient(135deg, #c2410c 0%, #9a3412 42%, #0f172a 100%);
+    color: #ffffff;
+    padding: 10px 14px;
+    border-bottom: 2px solid #fb923c;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.28);
+  }
+  #ghostTopBar.active { display: block; }
+  .ghost-bar-inner {
+    max-width: 980px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .ghost-bar-msg {
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.35;
+  }
+
+  /* ==================== GÖREVLİ KONTROL GİRİŞİ & CANLI TAKİP PANELİ (GÖREV 3) ==================== */
+  .reviewer-entry-wrap {
+    margin-top: 14px;
+    text-align: center;
+  }
+  .reviewer-link-btn {
+    border: none;
+    background: transparent;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    padding: 4px 8px;
+  }
+  .reviewer-link-btn:hover { color: #1e3a8a; }
+
+  #reviewerLoginModal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10040;
+    background: rgba(15, 23, 42, 0.68);
+    backdrop-filter: blur(3px);
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  #reviewerLoginModal.open { display: flex; }
+  .rev-login-card {
+    width: 100%;
+    max-width: 410px;
+    background: #fff;
+    border-radius: 18px;
+    padding: 24px 22px 20px;
+    box-shadow: 0 24px 55px rgba(15, 23, 42, 0.38);
+  }
+  .rev-login-card h2 { margin: 0 0 6px; font-size: 19px; color: #0f172a; }
+  .rev-login-card p { margin: 0 0 16px; font-size: 13px; color: #64748b; }
+
+  #reviewerPanel {
+    display: none;
+    min-height: 100vh;
+    background: #f1f5f9;
+    padding-bottom: 48px;
+  }
+  #reviewerPanel.active { display: block; }
+  .rev-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: linear-gradient(135deg, #0f172a, #1e3a5f);
+    color: #fff;
+    padding: 12px 16px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.2);
+  }
+  .rev-topbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .rev-title { font-size: 16px; font-weight: 800; }
+  .rev-sub { font-size: 12px; color: #cbd5e1; }
+  .rev-body { max-width: 1120px; margin: 0 auto; padding: 16px 14px; }
+  .rev-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .rev-stat {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 13px;
+    padding: 12px 14px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+  }
+  .rev-stat-lbl { font-size: 11.5px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.3px; }
+  .rev-stat-val { font-size: 24px; font-weight: 800; color: #0f172a; margin-top: 2px; }
+  .rev-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 13px;
+    padding: 12px;
+  }
+  .rev-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .rev-chip {
+    border: 1.5px solid #cbd5e1;
+    background: #f8fafc;
+    color: #334155;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .rev-chip.active { background: #1e3a8a; border-color: #1e3a8a; color: #fff; }
+  .rev-search {
+    flex: 1;
+    min-width: 200px;
+    max-width: 320px;
+    padding: 9px 12px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 13.5px;
+    outline: none;
+  }
+  .rev-search:focus { border-color: #2563eb; }
+  .rev-list { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  .rev-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 13px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+  }
+  .rev-stu-info { min-width: 210px; flex: 1; }
+  .rev-stu-head { font-size: 15px; font-weight: 800; color: #0f172a; }
+  .rev-stu-sub { font-size: 12px; color: #64748b; margin-top: 2px; }
+  .rev-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .rbadge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 999px;
+    border: 1px solid;
+  }
+  .rb-ok { background: #ecfdf5; color: #065f46; border-color: #6ee7b7; }
+  .rb-warn { background: #fffbeb; color: #92400e; border-color: #fcd34d; }
+  .rb-no { background: #f8fafc; color: #64748b; border-color: #cbd5e1; }
+  .rb-v2 { background: #eff6ff; color: #1e40af; border-color: #93c5fd; }
+  .rev-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn-ghost-v1, .btn-ghost-v2 {
+    border: none;
+    border-radius: 10px;
+    padding: 9px 13px;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+    color: #fff;
+    white-space: nowrap;
+  }
+  .btn-ghost-v1 { background: linear-gradient(135deg, #1e3a8a, #2563eb); }
+  .btn-ghost-v2 { background: linear-gradient(135deg, #059669, #0f766e); }
+  .btn-ghost-v1:disabled, .btn-ghost-v2:disabled { opacity: 0.6; cursor: wait; }
+
+  @media (max-width: 520px) {
+    .v2-modal-card { padding: 22px 18px 18px; }
+    .v2-modal-card h2 { font-size: 19px; }
+    .v2-modal-card p { font-size: 13.5px; }
+    .rev-stats { grid-template-columns: repeat(2, 1fr); }
+    .rev-actions { width: 100%; }
+    .btn-ghost-v1, .btn-ghost-v2 { flex: 1; text-align: center; }
+  }
 </style>
 </head>
 <body>
@@ -631,11 +1011,20 @@
       <span>🔒</span>
       <span>Karnen yalnızca senin PIN kodunla, doğrudan kendi cihazında (AES-256-GCM) çözülür. PIN kodunu başka kimseyle paylaşma.</span>
     </div>
+    <div class="reviewer-entry-wrap">
+      <button type="button" id="btnOpenReviewerLogin" class="reviewer-link-btn">Görevli Kontrol Girişi</button>
+    </div>
   </div>
 </section>
 
 <!-- ==================== 2. KARNE VE ANKET EKRANI ==================== -->
 <div id="portalApp">
+  <div id="ghostTopBar" role="status" aria-live="polite">
+    <div class="ghost-bar-inner">
+      <div class="ghost-bar-msg" id="ghostTopBarMsg">👁️ HAYALET İNCELEME MODU — Sisteme hiçbir inceleme kaydı düşülmüyor</div>
+      <button type="button" class="v2-bar-btn" id="btnGhostBackV1">← Kontrol Listesine Dön</button>
+    </div>
+  </div>
   <header class="topbar">
     <div class="topbar-inner">
       <div>
@@ -645,6 +1034,7 @@
       <div class="topbar-pills">
         <span class="pill" id="pillTimer">Aktif Okuma: 0 sn</span>
         <span class="pill" id="pillPages">Sayfa: 0/6</span>
+        <button type="button" class="topbar-btn" id="btnTopV2" style="display:none;">✨ 8 Denemelik Karne (V2)</button>
         <a class="topbar-btn" href="#anketBolumu">Ankete İn</a>
         <button type="button" class="topbar-btn" id="btnLogout">Çıkış</button>
       </div>
@@ -652,6 +1042,14 @@
   </header>
 
   <main class="container">
+    <div id="v2ReadyBanner" style="display:none;">
+      <div class="v2-banner-copy">
+        <strong>✨ Yeni: 8 Denemelik Gelişim Karnen (V2) Hazır!</strong>
+        <span>6 sekmeli etkileşimli yeni nesil gelişim karneni tek tıkla açabilir, dilediğinde 1. karnene geri dönebilirsin.</span>
+      </div>
+      <button type="button" class="v2-open-btn" id="btnOpenV2Banner">Yeni: 8 Denemelik Gelişim Karnen (V2) Hazır → Aç</button>
+    </div>
+
     <div class="viewer-toolbar">
       <span><b>6 Sayfalık Psikometrik Karne</b> — Aşağı kaydırarak tüm sayfaları incele</span>
       <div class="zoom-group">
@@ -744,6 +1142,83 @@
   </main>
 </div>
 
+<!-- ==================== GÖREVLİ KONTROL GİRİŞ MODALI (GÖREV 3) ==================== -->
+<div id="reviewerLoginModal" aria-hidden="true">
+  <div class="rev-login-card">
+    <h2>👁️ Görevli Kontrol Girişi</h2>
+    <p>Öğretmeninin verdiği görevli erişim kodunu gir. İncelemeler <b>Hayalet Mod</b> ile açılır ve sisteme hiçbir kayıt düşülmez.</p>
+    <form id="reviewerLoginForm" autocomplete="off">
+      <div class="field">
+        <label for="inpReviewerCode">Görevli Erişim Kodu</label>
+        <input id="inpReviewerCode" class="mono" type="text" maxlength="32" placeholder="Örn: KONTROL-S1-XXXXXX" required>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button id="btnReviewerSubmit" type="submit" class="btn-primary" style="flex:1;">Kontrol Panelini Aç</button>
+        <button id="btnReviewerCancel" type="button" class="v2-modal-secondary" style="width:auto;padding:12px 16px;">İptal</button>
+      </div>
+      <div id="reviewerLoginErr" class="alert-err" role="alert"></div>
+    </form>
+  </div>
+</div>
+
+<!-- ==================== GÖREVLİ CANLI TAKİP PANELİ (GÖREV 3) ==================== -->
+<section id="reviewerPanel" aria-hidden="true">
+  <header class="rev-topbar">
+    <div class="rev-topbar-inner">
+      <div>
+        <div class="rev-title" id="revPanelTitle">👁️ Canlı Kontrol Paneli</div>
+        <div class="rev-sub" id="revPanelSub">Hayalet İnceleme Modu Aktif · Sisteme 0 Kayıt</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="v2-bar-btn" id="btnRevRefresh">↻ Yenile</button>
+        <button type="button" class="v2-bar-btn" id="btnRevLogout">Çıkış</button>
+      </div>
+    </div>
+  </header>
+  <div class="rev-body">
+    <div class="rev-stats" id="revStatsGrid"></div>
+    <div class="rev-controls">
+      <div class="rev-chips" id="revFilterChips">
+        <button type="button" class="rev-chip active" data-filter="all">Tümü</button>
+        <button type="button" class="rev-chip" data-filter="no_v1">Hiç Girmeyen</button>
+        <button type="button" class="rev-chip" data-filter="wait_survey">Anket Bekleyen</button>
+        <button type="button" class="rev-chip" data-filter="v2_unlocked">V2 Açılan</button>
+        <button type="button" class="rev-chip" data-filter="v2_viewed">V2 İnceleyen</button>
+      </div>
+      <input id="revSearchInput" class="rev-search" type="search" placeholder="Okul no, ad veya şube ara...">
+    </div>
+    <div id="revListStatus" style="display:none;padding:18px;text-align:center;color:#475569;font-weight:700;"></div>
+    <div id="revStudentList" class="rev-list"></div>
+  </div>
+</section>
+
+<!-- ==================== BÜYÜK MERKEZ V2 KUTLAMA MODALI (GÖREV 2) ==================== -->
+<div id="v2UnlockModal" role="dialog" aria-modal="true" aria-labelledby="v2ModalTitle" aria-hidden="true">
+  <div class="v2-modal-card">
+    <span class="v2-modal-badge">✨ YENİ NESİL 6 SEKMELİ GELİŞİM KARNESİ</span>
+    <h2 id="v2ModalTitle">🎉 Tebrikler! 8 Denemelik 2. Karnen (V2) Açıldı</h2>
+    <p>1. karneni dikkatlice inceleyip anketini tamamladığın için yeni nesil 6 sekmeli gelişim karnen artık erişime açıldı.</p>
+    <div class="v2-modal-actions">
+      <button type="button" id="btnModalOpenV2" class="v2-modal-primary">2. Karnemi (V2) Şimdi Aç →</button>
+      <button type="button" id="btnModalStayV1" class="v2-modal-secondary">Şimdilik 1. Karnede Kal</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== V2 KARNE GÖRÜNTÜLEYİCİ (YETKİLİ ÖĞRENCİ / HAYALET MOD) ==================== -->
+<div id="v2Overlay" aria-hidden="true">
+  <div class="v2-overlay-bar" id="v2OverlayBar">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+      <button type="button" class="v2-bar-btn" id="btnBackToV1">← 1. Karneye Dön</button>
+      <span class="v2-overlay-title" id="v2OverlayTitle">✨ 8 Denemelik Gelişim Karnesi (V2)</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <button type="button" class="v2-bar-btn" id="btnPrintV2">🖨️ Yazdır / PDF</button>
+    </div>
+  </div>
+  <iframe id="v2Frame" title="8 Denemelik Gelişim Karnesi V2" sandbox="allow-scripts allow-same-origin allow-modals allow-downloads"></iframe>
+</div>
+
 <script>
 // ============================================================================
 // GOOGLE APPS SCRIPT WEB APP URL (KURULUM_REHBERI.md ADIM 2 SONRASI YAPIŞTIR)
@@ -776,6 +1251,11 @@ const SCALE_SHORT = ["Hiç", "Katılm.", "Kararsız", "Katıl.", "Tamamen"];
 // ==================== UYGULAMA DURUMU ====================
 const state = {
   student: null,          // { no, ad, sube, grup, dosya }
+  pin: null,              // Yalnızca bellek içi oturum PIN'i (V2 çözmek için)
+  v2File: null,           // Sunucu yetki onaylarsa dönen gizli dosya adı
+  v2Open: false,          // V2 ekranı açıkken V1 sayaçları duraklatılır
+  v2ModalShownFor: null,  // Aynı oturumda modalın çift açılmasını önler
+  ghostMode: false,       // Görevli Hayalet İnceleme Modu (0 log)
   pdfDoc: null,
   zoomFactor: 1.0,
   totalActiveSec: 0,
@@ -973,7 +1453,7 @@ function startTracking() {
   stopTracking();
   state.tickTimer = setInterval(() => {
     if (!state.student) return;
-    if (document.visibilityState !== "visible") return;
+    if (document.visibilityState !== "visible" || state.v2Open || state.ghostMode || window.__HAYALET_MOD__) return;
     state.totalActiveSec += 1;
     const p = getDominantVisiblePage();
     if (p >= 1 && p <= 6) {
@@ -1015,6 +1495,7 @@ function buildReadingPayload() {
 }
 
 function sendReadingLog(useBeacon) {
+  if (window.__HAYALET_MOD__ || state.ghostMode) return;
   if (!state.student || !isAppsScriptConfigured()) return;
   if (state.totalActiveSec <= 0) return;
 
@@ -1176,7 +1657,7 @@ function refreshSurveyVisibility() {
 
 document.getElementById("surveyForm").addEventListener("submit", async (e) => {
   e.preventDefault();
-  if (!state.student || state.submitted) return;
+  if (!state.student || state.submitted || state.ghostMode || window.__HAYALET_MOD__) return;
 
   const errEl = document.getElementById("surveyErr");
   errEl.style.display = "none";
@@ -1297,6 +1778,7 @@ document.getElementById("surveyForm").addEventListener("submit", async (e) => {
 
     refreshSurveyVisibility();
     document.getElementById("surveyThanksBox").scrollIntoView({ behavior: "smooth", block: "center" });
+    try { window.postMessage({ type: "LGS_V1_ANKET_GONDERILDI", ogrenci_no: state.student.no }, "*"); } catch (_) {}
   } catch (err) {
     btn.disabled = false;
     btn.textContent = "Değerlendirmemi Gönder";
@@ -1330,7 +1812,15 @@ document.getElementById("loginForm").addEventListener("submit", async (e) => {
     const encBuf = await resp.arrayBuffer();
     const { meta, pdfBytes } = await decryptEncFile(okulNo, pin, encBuf);
 
+    state.ghostMode = false;
+    window.__HAYALET_MOD__ = false;
+    restoreNormalV1ModeUI();
     state.student = meta;
+    state.pin = pin;
+    state.v2File = null;
+    state.v2Open = false;
+    state.v2ModalShownFor = null;
+    hideV2EntryUI();
     state.totalActiveSec = 0;
     state.pageSec = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 };
     state.pageRatios = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 };
@@ -1362,6 +1852,7 @@ document.getElementById("loginForm").addEventListener("submit", async (e) => {
     state.pdfDoc = await pdfjsLib.getDocument({ data: pdfBytes }).promise;
     await renderAllPages();
     startTracking();
+    checkV2Authorization(meta.no, { showModalOnUnlock: true });
   } catch (err) {
     document.getElementById("portalApp").style.display = "none";
     document.getElementById("loginScreen").style.display = "flex";
@@ -1387,6 +1878,15 @@ document.getElementById("btnLogout").addEventListener("click", () => {
   }
   stopTracking();
   if (state.observer) state.observer.disconnect();
+  closeV2UnlockModal();
+  closeV2Overlay();
+  hideV2EntryUI();
+  state.pin = null;
+  state.v2File = null;
+  state.v2Open = false;
+  state.v2ModalShownFor = null;
+  state.ghostMode = false;
+  window.__HAYALET_MOD__ = false;
   state.student = null;
   state.pdfDoc = null;
   document.getElementById("pdfStack").innerHTML = "";
@@ -1409,6 +1909,656 @@ document.getElementById("btnZoomFit").addEventListener("click", () => {
   if (!state.pdfDoc) return;
   state.zoomFactor = 1.0;
   renderAllPages();
+});
+
+// ==================== ÜÇ KATMANLI HAYALET MOD AĞ KALKANI (ANA PENCERE) ====================
+const __ORIG_FETCH__ = window.fetch ? window.fetch.bind(window) : null;
+const __ORIG_BEACON__ = navigator.sendBeacon ? navigator.sendBeacon.bind(navigator) : null;
+const __ORIG_XHR_OPEN__ = XMLHttpRequest.prototype.open;
+const __ORIG_XHR_SEND__ = XMLHttpRequest.prototype.send;
+
+function isAppsScriptLogUrl(urlStr) {
+  const s = String(urlStr || "");
+  if (!s) return false;
+  if (s.includes("action=kontrol_panel_getir")) return false;
+  return (isAppsScriptConfigured() && s.indexOf(APPS_SCRIPT_URL) === 0)
+    || /script\.google\.com|script\.googleusercontent\.com/i.test(s);
+}
+
+if (__ORIG_FETCH__) {
+  window.fetch = function(input, init) {
+    const urlStr = typeof input === "string" ? input : (input && input.url ? input.url : "");
+    if ((window.__HAYALET_MOD__ || state.ghostMode) && isAppsScriptLogUrl(urlStr)) {
+      return Promise.resolve(new Response(JSON.stringify({ ok: true, hayalet: true, engellendi: true }), {
+        status: 200,
+        headers: { "Content-Type": "application/json" }
+      }));
+    }
+    return __ORIG_FETCH__(input, init);
+  };
+}
+
+if (__ORIG_BEACON__) {
+  navigator.sendBeacon = function(url, data) {
+    if ((window.__HAYALET_MOD__ || state.ghostMode) && isAppsScriptLogUrl(url)) {
+      return true;
+    }
+    return __ORIG_BEACON__(url, data);
+  };
+}
+
+XMLHttpRequest.prototype.open = function(method, url) {
+  this.__lgsTargetUrl = String(url || "");
+  return __ORIG_XHR_OPEN__.apply(this, arguments);
+};
+XMLHttpRequest.prototype.send = function() {
+  if ((window.__HAYALET_MOD__ || state.ghostMode) && isAppsScriptLogUrl(this.__lgsTargetUrl)) {
+    return;
+  }
+  return __ORIG_XHR_SEND__.apply(this, arguments);
+};
+
+// ==================== V2 KUTLAMA MODALI & ŞARTLI GÖRÜNMEZ KİLİT (GÖREV 2) ====================
+function hideV2EntryUI() {
+  const b1 = document.getElementById("btnTopV2");
+  const b2 = document.getElementById("v2ReadyBanner");
+  if (b1) { b1.classList.remove("visible"); b1.style.display = "none"; }
+  if (b2) { b2.classList.remove("visible"); b2.style.display = "none"; }
+  closeV2UnlockModal();
+}
+
+function showV2EntryUI() {
+  if (state.ghostMode || window.__HAYALET_MOD__) return;
+  const b1 = document.getElementById("btnTopV2");
+  const b2 = document.getElementById("v2ReadyBanner");
+  if (b1) { b1.style.display = "inline-flex"; b1.classList.add("visible"); }
+  if (b2) { b2.style.display = "flex"; b2.classList.add("visible"); }
+}
+
+function openV2UnlockModal() {
+  if (state.ghostMode || window.__HAYALET_MOD__ || !state.v2File || state.v2Open) return;
+  const modal = document.getElementById("v2UnlockModal");
+  if (!modal) return;
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden", "false");
+  if (state.student) state.v2ModalShownFor = state.student.no;
+}
+
+function closeV2UnlockModal() {
+  const modal = document.getElementById("v2UnlockModal");
+  if (!modal) return;
+  modal.classList.remove("open");
+  modal.setAttribute("aria-hidden", "true");
+}
+
+async function checkV2Authorization(okulNo, opts) {
+  if (state.ghostMode || window.__HAYALET_MOD__) return false;
+  if (!okulNo || !isAppsScriptConfigured()) return false;
+  const showModal = Boolean(opts && opts.showModalOnUnlock);
+  const forceModal = Boolean(opts && opts.forceModal);
+  try {
+    const url = `${APPS_SCRIPT_URL}?action=v2_yetki_kontrol&ogrenci_no=${encodeURIComponent(okulNo)}&_t=${Date.now()}`;
+    const resp = await fetch(url, { method: "GET", cache: "no-store" });
+    if (!resp.ok) return false;
+    const data = await resp.json();
+    if (data && data.yetkili === true && typeof data.v2_dosya === "string" && data.v2_dosya.endsWith(".enc")) {
+      state.v2File = data.v2_dosya;
+      showV2EntryUI();
+      if (showModal && (forceModal || state.v2ModalShownFor !== okulNo)) {
+        openV2UnlockModal();
+      }
+      return true;
+    } else {
+      state.v2File = null;
+      hideV2EntryUI();
+      return false;
+    }
+  } catch (_) {
+    hideV2EntryUI();
+    return false;
+  }
+}
+
+// V1 anket gönderim köprüsü (hem yerleşik V1 formu hem olası V1 iframe postMessage desteği)
+window.addEventListener("message", (ev) => {
+  if (state.ghostMode || window.__HAYALET_MOD__) return;
+  const msg = ev && ev.data;
+  if (!msg || typeof msg !== "object") return;
+  if (msg.type === "LGS_V1_ANKET_GONDERILDI" || msg.type === "v1_anket_gonderildi") {
+    const targetNo = String(msg.ogrenci_no || (state.student && state.student.no) || "").replace(/\D/g, "");
+    if (!targetNo) return;
+    setTimeout(() => {
+      if (state.student && state.student.no === targetNo && !state.ghostMode) {
+        checkV2Authorization(targetNo, { showModalOnUnlock: true, forceModal: true });
+      }
+    }, 1500);
+  }
+});
+
+// İleride HTML tabanlı V1 karneye geçilirse anket gönderimini yakalayacak hafif köprü
+function injectV1SurveyBridge(htmlText, okulNo) {
+  const bridge = `<script>(function(){window.addEventListener("submit",function(){try{window.parent.postMessage({type:"LGS_V1_ANKET_GONDERILDI",ogrenci_no:${JSON.stringify(String(okulNo || ""))}},"*");}catch(_){}},true);})();<\/script>`;
+  if (/<head[^>]*>/i.test(htmlText)) {
+    return htmlText.replace(/<head[^>]*>/i, (m) => m + bridge);
+  }
+  return bridge + htmlText;
+}
+
+async function openV2ReportCard() {
+  if (!state.student || !state.pin || !state.v2File || state.ghostMode) return;
+  closeV2UnlockModal();
+  const btnBanner = document.getElementById("btnOpenV2Banner");
+  const btnTop = document.getElementById("btnTopV2");
+  const btnModal = document.getElementById("btnModalOpenV2");
+  const prevBannerTxt = btnBanner ? btnBanner.textContent : "";
+  if (btnBanner) { btnBanner.disabled = true; btnBanner.textContent = "Şifre çözülüyor..."; }
+  if (btnTop) btnTop.disabled = true;
+  if (btnModal) btnModal.disabled = true;
+
+  try {
+    if (state.totalActiveSec > state.lastSentTotalSec) {
+      sendReadingLog(false);
+    }
+    const resp = await fetch(`./karneler_v2/${encodeURIComponent(state.v2File)}`, { cache: "no-store" });
+    if (!resp.ok) throw new Error(`V2_HTTP_${resp.status}`);
+    const encBuf = await resp.arrayBuffer();
+    const { pdfBytes: htmlBytes } = await decryptEncFile(state.student.no, state.pin, encBuf);
+    const htmlText = new TextDecoder("utf-8").decode(htmlBytes);
+
+    const bar = document.getElementById("v2OverlayBar");
+    const backBtn = document.getElementById("btnBackToV1");
+    const titleEl = document.getElementById("v2OverlayTitle");
+    if (bar) bar.classList.remove("ghost-bar");
+    if (backBtn) backBtn.textContent = "← 1. Karneye Dön";
+    if (titleEl) titleEl.textContent = "✨ 8 Denemelik Gelişim Karnesi (V2)";
+
+    const frame = document.getElementById("v2Frame");
+    const overlay = document.getElementById("v2Overlay");
+    frame.srcdoc = htmlText;
+    overlay.classList.add("open");
+    overlay.setAttribute("aria-hidden", "false");
+    state.v2Open = true;
+    document.body.style.overflow = "hidden";
+  } catch (err) {
+    alert("8 Denemelik Gelişim Karnesi açılırken bir sorun oluştu. Lütfen sayfayı yenileyip tekrar dene.");
+  } finally {
+    if (btnBanner) { btnBanner.disabled = false; btnBanner.textContent = prevBannerTxt; }
+    if (btnTop) btnTop.disabled = false;
+    if (btnModal) btnModal.disabled = false;
+  }
+}
+
+function closeV2Overlay() {
+  const overlay = document.getElementById("v2Overlay");
+  const frame = document.getElementById("v2Frame");
+  if (overlay) {
+    overlay.classList.remove("open");
+    overlay.setAttribute("aria-hidden", "true");
+  }
+  if (frame) frame.srcdoc = "";
+  state.v2Open = false;
+  document.body.style.overflow = "";
+}
+
+document.getElementById("btnTopV2").addEventListener("click", openV2ReportCard);
+document.getElementById("btnOpenV2Banner").addEventListener("click", openV2ReportCard);
+document.getElementById("btnModalOpenV2").addEventListener("click", openV2ReportCard);
+document.getElementById("btnModalStayV1").addEventListener("click", closeV2UnlockModal);
+document.getElementById("btnBackToV1").addEventListener("click", () => {
+  if (state.ghostMode) {
+    returnToReviewerPanel();
+  } else {
+    closeV2Overlay();
+  }
+});
+document.getElementById("btnPrintV2").addEventListener("click", () => {
+  const frame = document.getElementById("v2Frame");
+  try {
+    if (frame && frame.contentWindow) frame.contentWindow.print();
+  } catch (_) {}
+});
+
+// ==================== ÜÇ KATMANLI SIFIR-LOG HAYALET İNCELEME MODU (GÖREV 3) ====================
+const reviewerState = {
+  kod: null,
+  data: null,
+  filter: "all",
+  query: ""
+};
+
+/**
+ * V2 (veya herhangi bir HTML) içeriğinin <head> başına, TÜM betiklerden önce çalışacak
+ * 3 katmanlı Hayalet Koruma Kalkanını enjekte eder:
+ *   1) window.__HAYALET_MOD__ = true
+ *   2) fetch / sendBeacon / XMLHttpRequest tamamen kesilir (ağa 0 bayt gider, konsol hatası üretmez)
+ *   3) Anket gönderme / hata bildirimi / yerel kayıt butonları kilitlenir
+ */
+function injectGhostShield(htmlText) {
+  const shieldScript = `<script>
+(function() {
+  window.__HAYALET_MOD__ = true;
+  // 1) Ağ çağrılarını sıfır-bayt sahte 200 OK ile kes
+  window.fetch = function() {
+    return Promise.resolve(new Response('{"ok":true,"hayalet":true}', {
+      status: 200,
+      headers: { "Content-Type": "application/json" }
+    }));
+  };
+  if (navigator) {
+    navigator.sendBeacon = function() { return true; };
+  }
+  if (window.XMLHttpRequest) {
+    XMLHttpRequest.prototype.open = function() { this.__hayaletBlocked = true; };
+    XMLHttpRequest.prototype.send = function() {
+      try {
+        Object.defineProperty(this, "readyState", { value: 4, configurable: true });
+        Object.defineProperty(this, "status", { value: 200, configurable: true });
+        Object.defineProperty(this, "responseText", { value: '{"ok":true,"hayalet":true}', configurable: true });
+        if (typeof this.onreadystatechange === "function") this.onreadystatechange();
+        if (typeof this.onload === "function") this.onload();
+      } catch (_) {}
+    };
+  }
+  // 2) Öğrenci localStorage verisini kirletme
+  try {
+    Storage.prototype.setItem = function() {};
+    Storage.prototype.removeItem = function() {};
+  } catch (_) {}
+
+  // 3) Gönderim ve hata bildirimi butonlarını kilitle
+  function lockGhostInteractiveControls() {
+    try {
+      window.submitSurvey = function() { return false; };
+      window.selectVoice = function() { return false; };
+      document.querySelectorAll('button[type="submit"], button[onclick*="submitSurvey"], button[onclick*="gonder"], .btn-submit').forEach(function(btn) {
+        btn.disabled = true;
+        btn.textContent = "👁️ Hayalet Mod — Gönderim Kapalı";
+        btn.style.opacity = "0.65";
+        btn.style.cursor = "not-allowed";
+      });
+      document.querySelectorAll('.voice-btn, input[type="checkbox"], textarea').forEach(function(el) {
+        if (el.tagName === "TEXTAREA" || el.type === "checkbox") {
+          el.disabled = true;
+        }
+      });
+    } catch (_) {}
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", lockGhostInteractiveControls);
+  } else {
+    lockGhostInteractiveControls();
+  }
+  setTimeout(lockGhostInteractiveControls, 400);
+})();
+<\/script>`;
+  if (/<head[^>]*>/i.test(htmlText)) {
+    return htmlText.replace(/<head[^>]*>/i, (m) => m + "\n" + shieldScript);
+  }
+  return shieldScript + htmlText;
+}
+
+function applyGhostV1ModeUI(stu) {
+  const gBar = document.getElementById("ghostTopBar");
+  const gMsg = document.getElementById("ghostTopBarMsg");
+  if (gMsg) {
+    gMsg.textContent = `👁️ HAYALET İNCELEME MODU — ${stu.no} ${stu.ad} (V1) | Sisteme hiçbir inceleme kaydı düşülmüyor`;
+  }
+  if (gBar) gBar.classList.add("active");
+
+  const normalTopbar = document.querySelector("#portalApp > header.topbar");
+  if (normalTopbar) normalTopbar.style.display = "none";
+  hideV2EntryUI();
+
+  // V1 formunu yalnızca salt-okunur önizleme olarak kilitle
+  const btnSub = document.getElementById("btnSubmitSurvey");
+  if (btnSub) {
+    btnSub.disabled = true;
+    btnSub.textContent = "👁️ Hayalet Mod — Gönderim Kapalı";
+  }
+  const chkIssue = document.getElementById("chkIssue");
+  if (chkIssue) chkIssue.disabled = true;
+  const issueDesc = document.getElementById("issueDesc");
+  if (issueDesc) issueDesc.disabled = true;
+  const c8 = document.getElementById("c8Input");
+  if (c8) c8.disabled = true;
+}
+
+function restoreNormalV1ModeUI() {
+  const gBar = document.getElementById("ghostTopBar");
+  if (gBar) gBar.classList.remove("active");
+  const normalTopbar = document.querySelector("#portalApp > header.topbar");
+  if (normalTopbar) normalTopbar.style.display = "";
+
+  const btnSub = document.getElementById("btnSubmitSurvey");
+  if (btnSub) {
+    btnSub.disabled = false;
+    btnSub.textContent = "Değerlendirmemi Gönder";
+  }
+  const chkIssue = document.getElementById("chkIssue");
+  if (chkIssue) chkIssue.disabled = false;
+  const issueDesc = document.getElementById("issueDesc");
+  if (issueDesc) issueDesc.disabled = false;
+  const c8 = document.getElementById("c8Input");
+  if (c8) c8.disabled = false;
+}
+
+function returnToReviewerPanel() {
+  stopTracking();
+  if (state.observer) {
+    try { state.observer.disconnect(); } catch (_) {}
+    state.observer = null;
+  }
+  closeV2Overlay();
+  document.getElementById("portalApp").style.display = "none";
+  document.getElementById("pdfStack").innerHTML = "";
+  restoreNormalV1ModeUI();
+  state.student = null;
+  state.pin = null;
+  state.v2File = null;
+  state.pdfDoc = null;
+  state.ghostMode = false;
+  window.__HAYALET_MOD__ = false;
+
+  const panel = document.getElementById("reviewerPanel");
+  if (panel && reviewerState.data) {
+    panel.classList.add("active");
+    panel.setAttribute("aria-hidden", "false");
+  } else {
+    document.getElementById("loginScreen").style.display = "flex";
+  }
+}
+
+document.getElementById("btnGhostBackV1").addEventListener("click", returnToReviewerPanel);
+
+async function openGhostV1(stu, triggerBtn) {
+  if (!stu || !stu.no || !stu.pin) return;
+  const prevTxt = triggerBtn ? triggerBtn.textContent : "";
+  if (triggerBtn) { triggerBtn.disabled = true; triggerBtn.textContent = "Açılıyor..."; }
+  try {
+    stopTracking();
+    state.ghostMode = true;
+    window.__HAYALET_MOD__ = true;
+
+    const v1Path = stu.v1_dosya && stu.v1_dosya.startsWith("./") ? stu.v1_dosya : `./${stu.v1_dosya || ("data/" + stu.no + ".enc")}`;
+    const resp = await fetch(v1Path, { cache: "no-store" });
+    if (!resp.ok) throw new Error(`V1_HTTP_${resp.status}`);
+    const encBuf = await resp.arrayBuffer();
+    const { meta, pdfBytes } = await decryptEncFile(stu.no, stu.pin, encBuf);
+
+    state.student = meta;
+    state.pin = stu.pin;
+    state.v2File = null;
+    state.v2Open = false;
+    state.totalActiveSec = 0;
+    state.lastSentTotalSec = 0;
+    state.seenPages = new Set();
+    state.unlocked = true;
+    state.submitted = false;
+    state.zoomFactor = 1.0;
+
+    document.getElementById("reviewerPanel").classList.remove("active");
+    document.getElementById("loginScreen").style.display = "none";
+    document.getElementById("portalApp").style.display = "block";
+    buildSurveyUI();
+    refreshSurveyVisibility();
+    applyGhostV1ModeUI(stu);
+
+    if (!window.pdfjsLib) throw new Error("PDFJS_MISSING");
+    state.pdfDoc = await pdfjsLib.getDocument({ data: pdfBytes }).promise;
+    await renderAllPages();
+    window.scrollTo({ top: 0, behavior: "instant" });
+  } catch (err) {
+    state.ghostMode = false;
+    window.__HAYALET_MOD__ = false;
+    alert("V1 karne hayalet modda açılırken hata oluştu: " + String(err && err.message || err));
+  } finally {
+    if (triggerBtn) { triggerBtn.disabled = false; triggerBtn.textContent = prevTxt; }
+  }
+}
+
+async function openGhostV2(stu, triggerBtn) {
+  if (!stu || !stu.no || !stu.pin || !stu.v2_dosya) return;
+  const prevTxt = triggerBtn ? triggerBtn.textContent : "";
+  if (triggerBtn) { triggerBtn.disabled = true; triggerBtn.textContent = "Açılıyor..."; }
+  try {
+    stopTracking();
+    state.ghostMode = true;
+    window.__HAYALET_MOD__ = true;
+
+    const v2FileName = String(stu.v2_dosya).replace(/^\.?\/?karneler_v2\//, "");
+    const resp = await fetch(`./karneler_v2/${encodeURIComponent(v2FileName)}`, { cache: "no-store" });
+    if (!resp.ok) throw new Error(`V2_HTTP_${resp.status}`);
+    const encBuf = await resp.arrayBuffer();
+    const { pdfBytes: htmlBytes } = await decryptEncFile(stu.no, stu.pin, encBuf);
+    const rawHtml = new TextDecoder("utf-8").decode(htmlBytes);
+    const shieldedHtml = injectGhostShield(rawHtml);
+
+    const bar = document.getElementById("v2OverlayBar");
+    const backBtn = document.getElementById("btnBackToV1");
+    const titleEl = document.getElementById("v2OverlayTitle");
+    if (bar) bar.classList.add("ghost-bar");
+    if (backBtn) backBtn.textContent = "← Kontrol Listesine Dön";
+    if (titleEl) {
+      titleEl.textContent = `👁️ HAYALET İNCELEME MODU — ${stu.no} ${stu.ad} (V2) | Sisteme hiçbir inceleme kaydı düşülmüyor`;
+    }
+
+    const frame = document.getElementById("v2Frame");
+    const overlay = document.getElementById("v2Overlay");
+    frame.srcdoc = shieldedHtml;
+    overlay.classList.add("open");
+    overlay.setAttribute("aria-hidden", "false");
+    state.v2Open = true;
+    document.body.style.overflow = "hidden";
+  } catch (err) {
+    state.ghostMode = false;
+    window.__HAYALET_MOD__ = false;
+    alert("V2 karne hayalet modda açılırken hata oluştu: " + String(err && err.message || err));
+  } finally {
+    if (triggerBtn) { triggerBtn.disabled = false; triggerBtn.textContent = prevTxt; }
+  }
+}
+
+function formatSecShort(sec) {
+  const s = Math.max(0, Math.round(Number(sec) || 0));
+  if (s < 60) return `${s} sn`;
+  const dk = Math.floor(s / 60);
+  const rem = s % 60;
+  return rem ? `${dk} dk ${rem} sn` : `${dk} dk`;
+}
+
+function escapeHtmlSafe(v) {
+  return String(v === null || v === undefined ? "" : v)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function renderReviewerPanel() {
+  const data = reviewerState.data;
+  if (!data) return;
+
+  document.getElementById("revPanelTitle").textContent = `👁️ ${data.etiket || "Kontrol Paneli"}`;
+  document.getElementById("revPanelSub").textContent =
+    `Son güncelleme: ${data.guncelleme_zamani || "-"} · Hayalet İnceleme Modu (Sisteme 0 Kayıt)`;
+
+  const oz = data.ozet || {};
+  const stats = [
+    { lbl: "Toplam", val: oz.toplam || 0, clr: "#0f172a" },
+    { lbl: "V1 Giren", val: oz.v1_giren || 0, clr: "#1e40af" },
+    { lbl: "V1 Anket", val: oz.v1_anket || 0, clr: "#0f766e" },
+    { lbl: "V2 Açılan", val: oz.v2_acilan || 0, clr: "#059669" },
+    { lbl: "V2 Giren", val: oz.v2_giren || 0, clr: "#7c3aed" },
+    { lbl: "V2 Anket", val: oz.v2_anket || 0, clr: "#c2410c" }
+  ];
+  document.getElementById("revStatsGrid").innerHTML = stats.map((s) =>
+    `<div class="rev-stat"><div class="rev-stat-lbl">${s.lbl}</div><div class="rev-stat-val" style="color:${s.clr};">${s.val}</div></div>`
+  ).join("");
+
+  const q = reviewerState.query.trim().toLocaleLowerCase("tr");
+  const flt = reviewerState.filter;
+  const rows = (data.ogrenciler || []).filter((o) => {
+    if (flt === "no_v1" && o.v1_girdi) return false;
+    if (flt === "wait_survey" && !(o.v1_girdi && !o.v1_anket)) return false;
+    if (flt === "v2_unlocked" && !o.v2_yetkili) return false;
+    if (flt === "v2_viewed" && !o.v2_girdi) return false;
+    if (q) {
+      const hay = `${o.no} ${o.ad} ${o.sube} ${o.grup}`.toLocaleLowerCase("tr");
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const listEl = document.getElementById("revStudentList");
+  const statusEl = document.getElementById("revListStatus");
+  if (!rows.length) {
+    listEl.innerHTML = "";
+    statusEl.style.display = "block";
+    statusEl.textContent = "Bu filtre veya arama kriterine uyan öğrenci yok.";
+    return;
+  }
+  statusEl.style.display = "none";
+
+  listEl.innerHTML = "";
+  rows.forEach((o) => {
+    const card = document.createElement("div");
+    card.className = "rev-card";
+    const v1Badge = o.v1_girdi
+      ? `<span class="rbadge ${o.v1_aktif_sn >= 180 && o.v1_max_sayfa >= 6 ? "rb-ok" : "rb-warn"}">V1: ${formatSecShort(o.v1_aktif_sn)} · ${o.v1_max_sayfa}/6 sf</span>`
+      : `<span class="rbadge rb-no">V1: Girmedi</span>`;
+    const v1AnkBadge = o.v1_anket
+      ? `<span class="rbadge rb-ok">V1 Anket ✓</span>`
+      : `<span class="rbadge rb-no">V1 Anket Yok</span>`;
+    const v2LockBadge = o.v2_yetkili
+      ? `<span class="rbadge rb-v2">V2 Açık 🔓</span>`
+      : `<span class="rbadge rb-no">V2 Kilitli 🔒</span>`;
+    const v2ViewBadge = o.v2_girdi
+      ? `<span class="rbadge rb-ok">V2: ${formatSecShort(o.v2_aktif_sn)} · ${o.v2_max_sayfa}/6 sekme${o.v2_anket ? " · Anket ✓" : ""}</span>`
+      : `<span class="rbadge rb-no">V2: İncelenmedi</span>`;
+
+    card.innerHTML = `
+      <div class="rev-stu-info">
+        <div class="rev-stu-head">${escapeHtmlSafe(o.no)} · ${escapeHtmlSafe(o.ad)}</div>
+        <div class="rev-stu-sub">${escapeHtmlSafe(o.sube)} · ${escapeHtmlSafe(o.grup)}</div>
+        <div class="rev-badges">${v1Badge}${v1AnkBadge}${v2LockBadge}${v2ViewBadge}</div>
+      </div>
+      <div class="rev-actions">
+        <button type="button" class="btn-ghost-v1">👁️ V1 İncele</button>
+        <button type="button" class="btn-ghost-v2">👁️ V2 İncele</button>
+      </div>`;
+    card.querySelector(".btn-ghost-v1").addEventListener("click", (ev) => openGhostV1(o, ev.currentTarget));
+    card.querySelector(".btn-ghost-v2").addEventListener("click", (ev) => openGhostV2(o, ev.currentTarget));
+    listEl.appendChild(card);
+  });
+}
+
+async function fetchReviewerPanel(kod) {
+  if (!isAppsScriptConfigured()) throw new Error("APPS_SCRIPT_NOT_CONFIGURED");
+  const url = `${APPS_SCRIPT_URL}?action=kontrol_panel_getir&kod=${encodeURIComponent(kod)}&_t=${Date.now()}`;
+  const resp = await fetch(url, { method: "GET", cache: "no-store" });
+  if (!resp.ok) throw new Error(`HTTP_${resp.status}`);
+  const data = await resp.json();
+  if (!data || data.ok !== true) {
+    throw new Error((data && data.error) || "Geçersiz görevli kodu.");
+  }
+  return data;
+}
+
+document.getElementById("btnOpenReviewerLogin").addEventListener("click", () => {
+  const modal = document.getElementById("reviewerLoginModal");
+  const err = document.getElementById("reviewerLoginErr");
+  const inp = document.getElementById("inpReviewerCode");
+  if (err) err.style.display = "none";
+  if (inp) inp.value = "";
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden", "false");
+  if (inp) setTimeout(() => inp.focus(), 60);
+});
+
+document.getElementById("btnReviewerCancel").addEventListener("click", () => {
+  const modal = document.getElementById("reviewerLoginModal");
+  modal.classList.remove("open");
+  modal.setAttribute("aria-hidden", "true");
+});
+
+document.getElementById("reviewerLoginForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const inp = document.getElementById("inpReviewerCode");
+  const err = document.getElementById("reviewerLoginErr");
+  const btn = document.getElementById("btnReviewerSubmit");
+  const kod = (inp.value || "").trim().toUpperCase();
+  err.style.display = "none";
+  if (!kod) return;
+
+  btn.disabled = true;
+  btn.textContent = "Doğrulanıyor...";
+  try {
+    const data = await fetchReviewerPanel(kod);
+    reviewerState.kod = kod;
+    reviewerState.data = data;
+    reviewerState.filter = "all";
+    reviewerState.query = "";
+    document.getElementById("revSearchInput").value = "";
+    document.querySelectorAll("#revFilterChips .rev-chip").forEach((c) => {
+      c.classList.toggle("active", c.dataset.filter === "all");
+    });
+
+    const modal = document.getElementById("reviewerLoginModal");
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+    document.getElementById("loginScreen").style.display = "none";
+    document.getElementById("portalApp").style.display = "none";
+    const panel = document.getElementById("reviewerPanel");
+    panel.classList.add("active");
+    panel.setAttribute("aria-hidden", "false");
+    renderReviewerPanel();
+  } catch (ex) {
+    err.textContent = String(ex && ex.message || "Görevli kodu doğrulanamadı.");
+    err.style.display = "block";
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Kontrol Panelini Aç";
+  }
+});
+
+document.getElementById("btnRevRefresh").addEventListener("click", async (e) => {
+  if (!reviewerState.kod) return;
+  const btn = e.currentTarget;
+  btn.disabled = true;
+  btn.textContent = "Yenileniyor...";
+  try {
+    reviewerState.data = await fetchReviewerPanel(reviewerState.kod);
+    renderReviewerPanel();
+  } catch (ex) {
+    alert("Liste yenilenirken hata oluştu: " + String(ex && ex.message || ex));
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "↻ Yenile";
+  }
+});
+
+document.getElementById("btnRevLogout").addEventListener("click", () => {
+  reviewerState.kod = null;
+  reviewerState.data = null;
+  state.ghostMode = false;
+  window.__HAYALET_MOD__ = false;
+  const panel = document.getElementById("reviewerPanel");
+  panel.classList.remove("active");
+  panel.setAttribute("aria-hidden", "true");
+  document.getElementById("loginScreen").style.display = "flex";
+});
+
+document.getElementById("revFilterChips").addEventListener("click", (e) => {
+  const chip = e.target.closest(".rev-chip");
+  if (!chip) return;
+  reviewerState.filter = chip.dataset.filter || "all";
+  document.querySelectorAll("#revFilterChips .rev-chip").forEach((c) => c.classList.toggle("active", c === chip));
+  renderReviewerPanel();
+});
+
+document.getElementById("revSearchInput").addEventListener("input", (e) => {
+  reviewerState.query = e.target.value || "";
+  renderReviewerPanel();
 });
 </script>
 </body>
