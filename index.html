@@ -975,6 +975,320 @@
   .btn-ghost-v2 { background: linear-gradient(135deg, #059669, #0f766e); }
   .btn-ghost-v1:disabled, .btn-ghost-v2:disabled { opacity: 0.6; cursor: wait; }
 
+  /* ==================== ÖĞRETMEN KOMUTA PANELİ (YALNIZCA rol === 'ogretmen') ==================== */
+  .rev-remember-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin: 2px 0 14px;
+    font-size: 12.5px;
+    color: #334155;
+    cursor: pointer;
+    line-height: 1.38;
+    user-select: none;
+  }
+  .rev-remember-label input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    margin-top: 1px;
+    accent-color: #1e3a8a;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .btn-rev-logout {
+    border: 1.5px solid rgba(254, 202, 202, 0.72);
+    background: rgba(220, 38, 38, 0.24);
+    color: #fff;
+    border-radius: 9px;
+    padding: 7px 13px;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-rev-logout:hover { background: rgba(220, 38, 38, 0.42); }
+
+  .teacher-vault {
+    display: none;
+    background: #ffffff;
+    border: 1.5px solid #bfdbfe;
+    border-radius: 14px;
+    margin-bottom: 14px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(30, 58, 138, 0.06);
+  }
+  .teacher-vault.visible { display: block; }
+  .vault-toggle-btn {
+    width: 100%;
+    border: none;
+    background: linear-gradient(135deg, #eff6ff, #f8fafc);
+    color: #0f172a;
+    padding: 12px 15px;
+    font-size: 13.5px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    cursor: pointer;
+    text-align: left;
+  }
+  .vault-toggle-btn:hover { background: #e0f2fe; }
+  .vault-body {
+    display: none;
+    padding: 13px 15px 15px;
+    border-top: 1px solid #dbeafe;
+  }
+  .vault-body.open { display: block; }
+  .vault-codes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .vault-code-item {
+    border: 1px solid #cbd5e1;
+    border-radius: 11px;
+    padding: 10px 12px;
+    background: #f8fafc;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .vault-code-meta { min-width: 0; }
+  .vault-code-lbl { font-size: 11.5px; font-weight: 700; color: #475569; }
+  .vault-code-val {
+    font-family: "Consolas", "SFMono-Regular", Menlo, monospace;
+    font-size: 13.5px;
+    font-weight: 900;
+    color: #0f172a;
+    letter-spacing: 0.7px;
+    word-break: break-all;
+  }
+  .vault-actions-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-top: 10px;
+    border-top: 1px dashed #cbd5e1;
+  }
+  .btn-mini-copy {
+    border: 1.5px solid #cbd5e1;
+    background: #fff;
+    color: #0f172a;
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .btn-mini-copy:hover { border-color: #2563eb; color: #1d4ed8; }
+  .btn-teacher-print {
+    border: none;
+    border-radius: 10px;
+    padding: 9px 14px;
+    background: #0f172a;
+    color: #fff;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-teacher-print:hover { background: #1e3a8a; }
+
+  .rev-filters-extra {
+    display: none;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .rev-filters-extra.visible { display: flex; }
+  .rev-select {
+    padding: 8px 10px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #1e293b;
+    background: #fff;
+    outline: none;
+    max-width: 100%;
+  }
+  .rev-select:focus { border-color: #2563eb; }
+
+  .teacher-pin-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    margin-top: 8px;
+  }
+  .pin-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #0f172a;
+    color: #ffffff;
+    font-family: "Consolas", "SFMono-Regular", Menlo, monospace;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 0.8px;
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+  .tel-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    color: #0f172a;
+    font-family: "Consolas", "SFMono-Regular", Menlo, monospace;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 9px;
+    border-radius: 8px;
+  }
+  .note-preview {
+    margin-top: 6px;
+    padding: 6px 9px;
+    border-radius: 8px;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    color: #78350f;
+    font-size: 12px;
+    font-weight: 600;
+    word-break: break-word;
+  }
+  .teacher-cmd-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed #e2e8f0;
+    width: 100%;
+  }
+  .btn-tcmd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    border-radius: 9px;
+    padding: 8px 11px;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+    text-decoration: none;
+    border: 1.5px solid transparent;
+    white-space: nowrap;
+    transition: transform 0.1s, opacity 0.2s;
+  }
+  .btn-tcmd:active { transform: scale(0.98); }
+  .btn-tcmd:disabled { opacity: 0.6; cursor: wait; }
+  .btn-tcmd-copy { background: #eff6ff; color: #1e40af; border-color: #93c5fd; }
+  .btn-tcmd-wa { background: #dcfce7; color: #166534; border-color: #86efac; }
+  .btn-tcmd-pin { background: #f8fafc; color: #475569; border-color: #cbd5e1; }
+  .btn-tcmd-pin.done { background: #059669; color: #ffffff; border-color: #047857; }
+  .btn-tcmd-edit { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+
+  #teacherEditModal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10060;
+    background: rgba(15, 23, 42, 0.72);
+    backdrop-filter: blur(3px);
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+  }
+  #teacherEditModal.open { display: flex; }
+  .teacher-edit-card {
+    width: 100%;
+    max-width: 440px;
+    max-height: 92vh;
+    overflow-y: auto;
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 22px 20px 18px;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.42);
+  }
+  .teacher-edit-card h3 { margin: 0 0 4px; font-size: 18px; color: #0f172a; }
+  .teacher-edit-sub { font-size: 12.5px; color: #64748b; margin: 0 0 14px; }
+  .teacher-edit-card select,
+  .teacher-edit-card textarea {
+    width: 100%;
+    padding: 11px 12px;
+    font-size: 15px;
+    font-family: inherit;
+    border: 1.6px solid #cbd5e1;
+    border-radius: 10px;
+    outline: none;
+    background: #fff;
+  }
+  .teacher-edit-card select:focus,
+  .teacher-edit-card textarea:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+  }
+  .teacher-chk-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    background: #f8fafc;
+    font-size: 14px;
+    font-weight: 700;
+    color: #0f172a;
+    cursor: pointer;
+    margin-bottom: 14px;
+  }
+  .teacher-chk-box input { width: 19px; height: 19px; accent-color: #059669; cursor: pointer; }
+
+  #teacherToast {
+    position: fixed;
+    left: 50%;
+    bottom: 22px;
+    transform: translateX(-50%) translateY(20px);
+    background: #0f172a;
+    color: #ffffff;
+    padding: 10px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.32);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
+    z-index: 10090;
+    max-width: 92vw;
+    text-align: center;
+  }
+  #teacherToast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  #teacherPrintSheet { display: none; }
+
+  @media (max-width: 600px) {
+    .rev-card { flex-direction: column; align-items: stretch; padding: 12px; }
+    .rev-stu-info { min-width: 0; }
+    .rev-search { min-width: 0; width: 100%; max-width: none; }
+    .rev-filters-extra { width: 100%; }
+    .rev-select { flex: 1; min-width: 0; }
+    .btn-tcmd { flex: 1 1 calc(50% - 6px); font-size: 12px; padding: 9px 8px; }
+    .vault-codes-grid { grid-template-columns: 1fr; }
+  }
+
   @media (max-width: 520px) {
     .v2-modal-card { padding: 22px 18px 18px; }
     .v2-modal-card h2 { font-size: 19px; }
@@ -982,6 +1296,24 @@
     .rev-stats { grid-template-columns: repeat(2, 1fr); }
     .rev-actions { width: 100%; }
     .btn-ghost-v1, .btn-ghost-v2 { flex: 1; text-align: center; }
+  }
+
+  @media print {
+    body.printing-teacher-list > *:not(#teacherPrintSheet) { display: none !important; }
+    body.printing-teacher-list { background: #ffffff !important; }
+    body.printing-teacher-list #teacherPrintSheet {
+      display: block !important;
+      padding: 4mm;
+      color: #000000;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+    .tp-title { font-size: 14pt; font-weight: 900; margin: 0 0 2mm; border-bottom: 1.5pt solid #000; padding-bottom: 2mm; }
+    .tp-meta { font-size: 8.5pt; margin: 0 0 4mm; color: #222; }
+    .tp-table { width: 100%; border-collapse: collapse; border: 1.2pt solid #000; font-size: 8.5pt; }
+    .tp-table th, .tp-table td { border: 0.6pt solid #333; padding: 4px 6px; text-align: left; vertical-align: middle; }
+    .tp-table th { background: #f1f5f9 !important; font-weight: 800; text-align: center; }
+    .tp-mono { font-family: "Consolas", "Courier New", monospace; font-weight: 800; text-align: center !important; }
+    .tp-ctr { text-align: center !important; }
   }
 </style>
 </head>
@@ -1146,12 +1478,16 @@
 <div id="reviewerLoginModal" aria-hidden="true">
   <div class="rev-login-card">
     <h2>👁️ Görevli Kontrol Girişi</h2>
-    <p>Öğretmeninin verdiği görevli erişim kodunu gir. İncelemeler <b>Hayalet Mod</b> ile açılır ve sisteme hiçbir kayıt düşülmez.</p>
+    <p>Öğretmeninin verdiği görevli erişim kodunu veya öğretmen ana kodunu gir. İncelemeler <b>Hayalet Mod</b> ile açılır ve sisteme hiçbir kayıt düşülmez.</p>
     <form id="reviewerLoginForm" autocomplete="off">
       <div class="field">
-        <label for="inpReviewerCode">Görevli Erişim Kodu</label>
-        <input id="inpReviewerCode" class="mono" type="text" maxlength="32" placeholder="Örn: KONTROL-S1-XXXXXX" required>
+        <label for="inpReviewerCode">Görevli / Öğretmen Erişim Kodu</label>
+        <input id="inpReviewerCode" class="mono" type="text" maxlength="32" placeholder="Erişim kodunu gir..." required>
       </div>
+      <label class="rev-remember-label" for="chkRememberReviewer">
+        <input type="checkbox" id="chkRememberReviewer">
+        <span>Bu cihazda beni hatırla (yalnızca kendi telefonunda işaretle)</span>
+      </label>
       <div style="display:flex;gap:8px;">
         <button id="btnReviewerSubmit" type="submit" class="btn-primary" style="flex:1;">Kontrol Panelini Aç</button>
         <button id="btnReviewerCancel" type="button" class="v2-modal-secondary" style="width:auto;padding:12px 16px;">İptal</button>
@@ -1161,7 +1497,7 @@
   </div>
 </div>
 
-<!-- ==================== GÖREVLİ CANLI TAKİP PANELİ (GÖREV 3) ==================== -->
+<!-- ==================== GÖREVLİ / ÖĞRETMEN CANLI TAKİP PANELİ ==================== -->
 <section id="reviewerPanel" aria-hidden="true">
   <header class="rev-topbar">
     <div class="rev-topbar-inner">
@@ -1169,13 +1505,27 @@
         <div class="rev-title" id="revPanelTitle">👁️ Canlı Kontrol Paneli</div>
         <div class="rev-sub" id="revPanelSub">Hayalet İnceleme Modu Aktif · Sisteme 0 Kayıt</div>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
         <button type="button" class="v2-bar-btn" id="btnRevRefresh">↻ Yenile</button>
-        <button type="button" class="v2-bar-btn" id="btnRevLogout">Çıkış</button>
+        <button type="button" class="btn-rev-logout" id="btnRevLogout">Çıkış Yap</button>
       </div>
     </div>
   </header>
   <div class="rev-body">
+    <div id="teacherVaultPanel" class="teacher-vault" aria-hidden="true">
+      <button type="button" class="vault-toggle-btn" id="btnToggleVault" aria-expanded="false">
+        <span>🔐 Görevli Kodları &amp; Hızlı Yazdır</span>
+        <span id="vaultChevron">▼</span>
+      </button>
+      <div id="teacherVaultBody" class="vault-body">
+        <div id="vaultCodesGrid" class="vault-codes-grid"></div>
+        <div class="vault-actions-row">
+          <span style="font-size:12px;color:#475569;font-weight:600;">Filtrelenen güncel listeyi temiz tablo olarak yazdırabilir veya PDF kaydedebilirsiniz.</span>
+          <button type="button" class="btn-teacher-print" id="btnTeacherPrintList">🖨️ Mevcut Listeyi Yazdır / PDF</button>
+        </div>
+      </div>
+    </div>
+
     <div class="rev-stats" id="revStatsGrid"></div>
     <div class="rev-controls">
       <div class="rev-chips" id="revFilterChips">
@@ -1184,13 +1534,63 @@
         <button type="button" class="rev-chip" data-filter="wait_survey">Anket Bekleyen</button>
         <button type="button" class="rev-chip" data-filter="v2_unlocked">V2 Açılan</button>
         <button type="button" class="rev-chip" data-filter="v2_viewed">V2 İnceleyen</button>
+        <button type="button" class="rev-chip hidden" id="chipPinPending" data-filter="pin_pending">Şifre Verilmeyenler</button>
       </div>
-      <input id="revSearchInput" class="rev-search" type="search" placeholder="Okul no, ad veya şube ara...">
+      <div class="rev-filters-extra" id="teacherExtraFilters">
+        <select id="revGroupSelect" class="rev-select" aria-label="Grup filtresi">
+          <option value="all">Tüm Gruplar</option>
+          <option value="Sayfa 1">Sayfa 1</option>
+          <option value="Sayfa 2">Sayfa 2</option>
+          <option value="Sayfa 3">Sayfa 3</option>
+        </select>
+        <select id="revSubeSelect" class="rev-select" aria-label="Şube filtresi">
+          <option value="all">Tüm Şubeler</option>
+        </select>
+      </div>
+      <input id="revSearchInput" class="rev-search" type="search" placeholder="Okul no, ad, şube veya not ara...">
     </div>
     <div id="revListStatus" style="display:none;padding:18px;text-align:center;color:#475569;font-weight:700;"></div>
     <div id="revStudentList" class="rev-list"></div>
   </div>
 </section>
+
+<!-- ==================== ÖĞRETMEN CANLI ÖĞRENCİ DÜZENLEME MODALI ==================== -->
+<div id="teacherEditModal" role="dialog" aria-modal="true" aria-labelledby="teacherEditTitle" aria-hidden="true">
+  <div class="teacher-edit-card">
+    <h3 id="teacherEditTitle">✏️ Öğrenci Bilgilerini Düzenle</h3>
+    <p class="teacher-edit-sub" id="teacherEditSub">-</p>
+    <form id="teacherEditForm" autocomplete="off">
+      <div class="field">
+        <label for="editStuTel">Telefon Numarası</label>
+        <input id="editStuTel" type="tel" inputmode="tel" maxlength="20" placeholder="05XX XXX XX XX">
+      </div>
+      <label class="teacher-chk-box" for="editStuVerildi">
+        <input type="checkbox" id="editStuVerildi">
+        <span>✅ Şifre Verildi</span>
+      </label>
+      <div class="field">
+        <label for="editStuGrup">Grup / Sayfa</label>
+        <select id="editStuGrup">
+          <option value="Sayfa 1">Sayfa 1</option>
+          <option value="Sayfa 2">Sayfa 2</option>
+          <option value="Sayfa 3">Sayfa 3</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="editStuNot">Kısa Öğretmen Notu</label>
+        <textarea id="editStuNot" rows="3" maxlength="500" placeholder="Örn: Veliye WhatsApp'tan iletildi, 2. karne kontrol edilecek..."></textarea>
+      </div>
+      <div id="teacherEditErr" class="alert-err" role="alert" style="margin-bottom:10px;"></div>
+      <div style="display:flex;gap:8px;">
+        <button type="submit" id="btnTeacherEditSave" class="btn-primary" style="flex:1;">Kaydet</button>
+        <button type="button" id="btnTeacherEditCancel" class="v2-modal-secondary" style="width:auto;padding:12px 16px;">İptal</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="teacherToast" role="status" aria-live="polite"></div>
+<div id="teacherPrintSheet" aria-hidden="true"></div>
 
 <!-- ==================== BÜYÜK MERKEZ V2 KUTLAMA MODALI (GÖREV 2) ==================== -->
 <div id="v2UnlockModal" role="dialog" aria-modal="true" aria-labelledby="v2ModalTitle" aria-hidden="true">
@@ -2118,12 +2518,19 @@ document.getElementById("btnPrintV2").addEventListener("click", () => {
   } catch (_) {}
 });
 
-// ==================== ÜÇ KATMANLI SIFIR-LOG HAYALET İNCELEME MODU (GÖREV 3) ====================
+// ==================== ÜÇ KATMANLI SIFIR-LOG HAYALET İNCELEME MODU & ÖĞRETMEN KOMUTA PANELİ ====================
+const PORTAL_PUBLIC_URL = "https://cnytcanmln-lgtm.github.io/lgs-karne-portali/";
+const REVIEWER_REMEMBER_KEY = "lgs_kontrol_kayitli_kod_v1";
+
 const reviewerState = {
   kod: null,
   data: null,
   filter: "all",
-  query: ""
+  groupFilter: "all",
+  subeFilter: "all",
+  query: "",
+  vaultOpen: false,
+  editingNo: null
 };
 
 /**
@@ -2374,15 +2781,302 @@ function escapeHtmlSafe(v) {
     .replace(/"/g, "&quot;");
 }
 
+function isTeacherSession() {
+  return Boolean(reviewerState.data && reviewerState.data.rol === "ogretmen");
+}
+
+let toastTimer = null;
+function showTeacherToast(msg) {
+  const el = document.getElementById("teacherToast");
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add("show");
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+}
+
+async function copyTextToClipboard(text) {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch (_) {}
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand("copy");
+    document.body.removeChild(ta);
+    return ok;
+  } catch (_) {
+    return false;
+  }
+}
+
+function cleanPhoneDigits(raw) {
+  let d = String(raw === null || raw === undefined ? "" : raw).replace(/\D/g, "");
+  if (!d) return "";
+  if (d.length === 12 && d.startsWith("90")) d = "0" + d.slice(2);
+  else if (d.length === 13 && d.startsWith("090")) d = "0" + d.slice(3);
+  else if (d.length === 10 && d.startsWith("5")) d = "0" + d;
+  return d.slice(0, 15);
+}
+
+function formatPhonePretty(raw) {
+  const d = cleanPhoneDigits(raw);
+  if (d.length === 11 && d.startsWith("0")) {
+    return `${d.slice(0, 4)} ${d.slice(4, 7)} ${d.slice(7, 9)} ${d.slice(9, 11)}`;
+  }
+  return d;
+}
+
+function buildStudentShareMessage(stu) {
+  return `Merhaba ${stu.ad}, LGS Gelişim Karnen hazır! Portal: ${PORTAL_PUBLIC_URL} | Okul No: ${stu.no} | Şifre: ${stu.pin}`;
+}
+
+function buildWhatsAppUrl(stu) {
+  const msg = buildStudentShareMessage(stu);
+  const enc = encodeURIComponent(msg);
+  const d = cleanPhoneDigits(stu.telefon);
+  let tenDigits = "";
+  if (d.length === 11 && d.startsWith("0")) {
+    tenDigits = d.slice(1);
+  } else if (d.length === 10 && d.startsWith("5")) {
+    tenDigits = d;
+  }
+  if (tenDigits.length === 10) {
+    return `https://wa.me/90${tenDigits}?text=${enc}`;
+  }
+  return `https://wa.me/?text=${enc}`;
+}
+
+async function postTeacherStudentUpdate(payloadObj) {
+  if (!isAppsScriptConfigured()) throw new Error("APPS_SCRIPT_NOT_CONFIGURED");
+  if (!reviewerState.kod || !isTeacherSession()) throw new Error("Yetkisiz işlem.");
+  const reqBody = Object.assign({
+    action: "ogretmen_ogrenci_guncelle",
+    kod: reviewerState.kod
+  }, payloadObj);
+  const resp = await fetch(APPS_SCRIPT_URL, {
+    method: "POST",
+    headers: { "Content-Type": "text/plain;charset=UTF-8" },
+    body: JSON.stringify(reqBody)
+  });
+  if (!resp.ok) throw new Error(`HTTP_${resp.status}`);
+  const res = await resp.json();
+  if (!res || res.ok !== true) {
+    throw new Error((res && res.error) || "Güncelleme kaydedilemedi.");
+  }
+  return res;
+}
+
+function syncStudentLocalRecord(updatedOgr) {
+  if (!reviewerState.data || !Array.isArray(reviewerState.data.ogrenciler) || !updatedOgr) return;
+  const target = reviewerState.data.ogrenciler.find((x) => String(x.no) === String(updatedOgr.no));
+  if (target) {
+    target.grup = updatedOgr.grup || target.grup;
+    target.telefon = updatedOgr.telefon !== undefined ? updatedOgr.telefon : target.telefon;
+    target.sifre_verildi = Boolean(updatedOgr.sifre_verildi);
+    target.ogretmen_notu = updatedOgr.ogretmen_notu !== undefined ? updatedOgr.ogretmen_notu : target.ogretmen_notu;
+    target.takip_guncelleme = updatedOgr.guncelleme_tarihi || target.takip_guncelleme;
+  }
+  if (reviewerState.data.ozet) {
+    reviewerState.data.ozet.sifre_verilen = reviewerState.data.ogrenciler.filter((x) => Boolean(x.sifre_verildi)).length;
+  }
+}
+
+function populateSubeFilterOptions() {
+  const sel = document.getElementById("revSubeSelect");
+  if (!sel || !reviewerState.data) return;
+  const subeler = Array.from(new Set((reviewerState.data.ogrenciler || []).map((o) => o.sube).filter(Boolean)))
+    .sort((a, b) => a.localeCompare(b, "tr"));
+  const prev = reviewerState.subeFilter;
+  sel.innerHTML = `<option value="all">Tüm Şubeler</option>` +
+    subeler.map((s) => `<option value="${escapeHtmlSafe(s)}">${escapeHtmlSafe(s)}</option>`).join("");
+  sel.value = subeler.includes(prev) ? prev : "all";
+  reviewerState.subeFilter = sel.value;
+}
+
+function renderTeacherVault() {
+  const panel = document.getElementById("teacherVaultPanel");
+  const body = document.getElementById("teacherVaultBody");
+  const grid = document.getElementById("vaultCodesGrid");
+  const chev = document.getElementById("vaultChevron");
+  const btn = document.getElementById("btnToggleVault");
+  if (!panel || !body || !grid) return;
+
+  const teacher = isTeacherSession();
+  const gk = teacher && reviewerState.data && reviewerState.data.gorevli_kodlari ? reviewerState.data.gorevli_kodlari : null;
+  if (!teacher || !gk) {
+    panel.classList.remove("visible");
+    panel.setAttribute("aria-hidden", "true");
+    grid.innerHTML = "";
+    return;
+  }
+
+  panel.classList.add("visible");
+  panel.setAttribute("aria-hidden", "false");
+  body.classList.toggle("open", reviewerState.vaultOpen);
+  if (btn) btn.setAttribute("aria-expanded", reviewerState.vaultOpen ? "true" : "false");
+  if (chev) chev.textContent = reviewerState.vaultOpen ? "▲" : "▼";
+
+  const keys = ["sayfa_1", "sayfa_2", "sayfa_3"].filter((k) => gk[k]);
+  grid.innerHTML = "";
+  keys.forEach((k) => {
+    const item = gk[k];
+    const box = document.createElement("div");
+    box.className = "vault-code-item";
+    box.innerHTML = `
+      <div class="vault-code-meta">
+        <div class="vault-code-lbl">${escapeHtmlSafe(item.etiket || k)} (${Number(item.ogrenci_sayisi) || 0})</div>
+        <div class="vault-code-val">${escapeHtmlSafe(item.kod || "")}</div>
+      </div>
+      <button type="button" class="btn-mini-copy">📋 Kopyala</button>`;
+    box.querySelector(".btn-mini-copy").addEventListener("click", async (ev) => {
+      const b = ev.currentTarget;
+      const ok = await copyTextToClipboard(item.kod || "");
+      if (ok) {
+        const old = b.textContent;
+        b.textContent = "✓ Kopyalandı";
+        showTeacherToast(`${item.etiket || "Görevli"} kodu kopyalandı.`);
+        setTimeout(() => { b.textContent = old; }, 1600);
+      }
+    });
+    grid.appendChild(box);
+  });
+}
+
+function getFilteredReviewerStudents() {
+  const data = reviewerState.data;
+  if (!data) return [];
+  const teacher = isTeacherSession();
+  const q = reviewerState.query.trim().toLocaleLowerCase("tr");
+  const flt = reviewerState.filter;
+  const grp = teacher ? reviewerState.groupFilter : "all";
+  const sube = teacher ? reviewerState.subeFilter : "all";
+
+  return (data.ogrenciler || []).filter((o) => {
+    if (flt === "no_v1" && o.v1_girdi) return false;
+    if (flt === "wait_survey" && !(o.v1_girdi && !o.v1_anket)) return false;
+    if (flt === "v2_unlocked" && !o.v2_yetkili) return false;
+    if (flt === "v2_viewed" && !o.v2_girdi) return false;
+    if (flt === "pin_pending" && teacher && o.sifre_verildi) return false;
+    if (grp !== "all" && o.grup !== grp) return false;
+    if (sube !== "all" && o.sube !== sube) return false;
+    if (q) {
+      const hay = `${o.no} ${o.ad} ${o.sube} ${o.grup} ${teacher ? (o.telefon || "") + " " + (o.ogretmen_notu || "") : ""}`.toLocaleLowerCase("tr");
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function openTeacherEditModal(stu) {
+  if (!isTeacherSession() || !stu) return;
+  reviewerState.editingNo = stu.no;
+  const modal = document.getElementById("teacherEditModal");
+  const sub = document.getElementById("teacherEditSub");
+  const err = document.getElementById("teacherEditErr");
+  const telInp = document.getElementById("editStuTel");
+  const verChk = document.getElementById("editStuVerildi");
+  const grpSel = document.getElementById("editStuGrup");
+  const notInp = document.getElementById("editStuNot");
+
+  if (sub) sub.textContent = `${stu.no} · ${stu.ad} (${stu.sube}) — PIN: ${stu.pin}`;
+  if (err) err.style.display = "none";
+  if (telInp) telInp.value = formatPhonePretty(stu.telefon || "");
+  if (verChk) verChk.checked = Boolean(stu.sifre_verildi);
+  if (grpSel) grpSel.value = ["Sayfa 1", "Sayfa 2", "Sayfa 3"].includes(stu.grup) ? stu.grup : "Sayfa 1";
+  if (notInp) notInp.value = stu.ogretmen_notu || "";
+
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden", "false");
+  if (telInp) setTimeout(() => telInp.focus(), 60);
+}
+
+function closeTeacherEditModal() {
+  const modal = document.getElementById("teacherEditModal");
+  if (!modal) return;
+  modal.classList.remove("open");
+  modal.setAttribute("aria-hidden", "true");
+  reviewerState.editingNo = null;
+}
+
+function triggerTeacherListPrint() {
+  if (!isTeacherSession()) return;
+  const rows = getFilteredReviewerStudents();
+  const sheet = document.getElementById("teacherPrintSheet");
+  if (!sheet) return;
+  const filtreOzet = [
+    reviewerState.groupFilter !== "all" ? `Grup: ${reviewerState.groupFilter}` : "Tüm Gruplar",
+    reviewerState.subeFilter !== "all" ? `Şube: ${reviewerState.subeFilter}` : "Tüm Şubeler",
+    `Listelenen: ${rows.length} öğrenci`
+  ].join(" · ");
+
+  sheet.innerHTML = `
+    <div class="tp-title">LGS Karne Portalı — Öğretmen Komuta Listesi</div>
+    <div class="tp-meta">${escapeHtmlSafe(filtreOzet)} · Tarih: ${escapeHtmlSafe(new Date().toLocaleString("tr-TR"))} · Portal: ${escapeHtmlSafe(PORTAL_PUBLIC_URL)}</div>
+    <table class="tp-table">
+      <thead>
+        <tr>
+          <th style="width:6%;">Sıra</th>
+          <th style="width:9%;">No</th>
+          <th style="width:24%;">Ad Soyad</th>
+          <th style="width:7%;">Şube</th>
+          <th style="width:9%;">Grup</th>
+          <th style="width:12%;">PIN</th>
+          <th style="width:14%;">Telefon</th>
+          <th style="width:7%;">Şifre</th>
+          <th style="width:12%;">Not</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${rows.map((o, i) => `
+          <tr>
+            <td class="tp-ctr">${i + 1}</td>
+            <td class="tp-mono">${escapeHtmlSafe(o.no)}</td>
+            <td><b>${escapeHtmlSafe(o.ad)}</b></td>
+            <td class="tp-ctr">${escapeHtmlSafe(o.sube)}</td>
+            <td class="tp-ctr">${escapeHtmlSafe(o.grup)}</td>
+            <td class="tp-mono">${escapeHtmlSafe(o.pin)}</td>
+            <td class="tp-mono">${escapeHtmlSafe(formatPhonePretty(o.telefon || "") || "-")}</td>
+            <td class="tp-ctr">${o.sifre_verildi ? "✓" : "☐"}</td>
+            <td>${escapeHtmlSafe(o.ogretmen_notu || "")}</td>
+          </tr>`).join("")}
+      </tbody>
+    </table>`;
+  document.body.classList.add("printing-teacher-list");
+  setTimeout(() => {
+    window.print();
+    setTimeout(() => document.body.classList.remove("printing-teacher-list"), 500);
+  }, 80);
+}
+
 function renderReviewerPanel() {
   const data = reviewerState.data;
   if (!data) return;
+  const teacher = isTeacherSession();
 
-  document.getElementById("revPanelTitle").textContent = `👁️ ${data.etiket || "Kontrol Paneli"}`;
+  document.getElementById("revPanelTitle").textContent = teacher
+    ? `🧭 ${data.etiket || "Öğretmen Komuta Paneli"}`
+    : `👁️ ${data.etiket || "Kontrol Paneli"}`;
   document.getElementById("revPanelSub").textContent =
     `Son güncelleme: ${data.guncelleme_zamani || "-"} · Hayalet İnceleme Modu (Sisteme 0 Kayıt)`;
 
+  // Öğretmen-özel filtre ve kasa görünürlüğü (görevlide tamamen gizli)
+  const chipPinPending = document.getElementById("chipPinPending");
+  const extraFilters = document.getElementById("teacherExtraFilters");
+  if (chipPinPending) chipPinPending.classList.toggle("hidden", !teacher);
+  if (extraFilters) extraFilters.classList.toggle("visible", teacher);
+  renderTeacherVault();
+
   const oz = data.ozet || {};
+  const sifreVerilen = (data.ogrenciler || []).filter((x) => Boolean(x.sifre_verildi)).length;
   const stats = [
     { lbl: "Toplam", val: oz.toplam || 0, clr: "#0f172a" },
     { lbl: "V1 Giren", val: oz.v1_giren || 0, clr: "#1e40af" },
@@ -2391,23 +3085,14 @@ function renderReviewerPanel() {
     { lbl: "V2 Giren", val: oz.v2_giren || 0, clr: "#7c3aed" },
     { lbl: "V2 Anket", val: oz.v2_anket || 0, clr: "#c2410c" }
   ];
+  if (teacher) {
+    stats.push({ lbl: "Şifre Verildi", val: `${sifreVerilen}/${oz.toplam || 0}`, clr: "#047857" });
+  }
   document.getElementById("revStatsGrid").innerHTML = stats.map((s) =>
     `<div class="rev-stat"><div class="rev-stat-lbl">${s.lbl}</div><div class="rev-stat-val" style="color:${s.clr};">${s.val}</div></div>`
   ).join("");
 
-  const q = reviewerState.query.trim().toLocaleLowerCase("tr");
-  const flt = reviewerState.filter;
-  const rows = (data.ogrenciler || []).filter((o) => {
-    if (flt === "no_v1" && o.v1_girdi) return false;
-    if (flt === "wait_survey" && !(o.v1_girdi && !o.v1_anket)) return false;
-    if (flt === "v2_unlocked" && !o.v2_yetkili) return false;
-    if (flt === "v2_viewed" && !o.v2_girdi) return false;
-    if (q) {
-      const hay = `${o.no} ${o.ad} ${o.sube} ${o.grup}`.toLocaleLowerCase("tr");
-      if (!hay.includes(q)) return false;
-    }
-    return true;
-  });
+  const rows = getFilteredReviewerStudents();
 
   const listEl = document.getElementById("revStudentList");
   const statusEl = document.getElementById("revListStatus");
@@ -2423,6 +3108,8 @@ function renderReviewerPanel() {
   rows.forEach((o) => {
     const card = document.createElement("div");
     card.className = "rev-card";
+    card.dataset.stuNo = String(o.no);
+
     const v1Badge = o.v1_girdi
       ? `<span class="rbadge ${o.v1_aktif_sn >= 180 && o.v1_max_sayfa >= 6 ? "rb-ok" : "rb-warn"}">V1: ${formatSecShort(o.v1_aktif_sn)} · ${o.v1_max_sayfa}/6 sf</span>`
       : `<span class="rbadge rb-no">V1: Girmedi</span>`;
@@ -2436,18 +3123,85 @@ function renderReviewerPanel() {
       ? `<span class="rbadge rb-ok">V2: ${formatSecShort(o.v2_aktif_sn)} · ${o.v2_max_sayfa}/6 sekme${o.v2_anket ? " · Anket ✓" : ""}</span>`
       : `<span class="rbadge rb-no">V2: İncelenmedi</span>`;
 
+    let teacherInfoHtml = "";
+    let teacherCmdHtml = "";
+    if (teacher) {
+      const prettyTel = formatPhonePretty(o.telefon || "");
+      const telHtml = prettyTel ? `<span class="tel-chip">📞 ${escapeHtmlSafe(prettyTel)}</span>` : "";
+      const noteHtml = o.ogretmen_notu
+        ? `<div class="note-preview">📝 ${escapeHtmlSafe(o.ogretmen_notu)}</div>`
+        : "";
+      teacherInfoHtml = `
+        <div class="teacher-pin-row">
+          <span class="pin-badge">🔑 PIN: ${escapeHtmlSafe(o.pin)}</span>
+          ${telHtml}
+        </div>
+        ${noteHtml}`;
+
+      const waUrl = buildWhatsAppUrl(o);
+      const pinDone = Boolean(o.sifre_verildi);
+      teacherCmdHtml = `
+        <div class="teacher-cmd-bar">
+          <button type="button" class="btn-tcmd btn-tcmd-copy">📋 Şifre Kopyala</button>
+          <a class="btn-tcmd btn-tcmd-wa" href="${escapeHtmlSafe(waUrl)}" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
+          <button type="button" class="btn-tcmd btn-tcmd-pin ${pinDone ? "done" : ""}" aria-pressed="${pinDone ? "true" : "false"}">${pinDone ? "✅ Şifre Verildi" : "⬜ Şifre Verilmedi"}</button>
+          <button type="button" class="btn-tcmd btn-tcmd-edit">✏️ Düzenle</button>
+        </div>`;
+    }
+
     card.innerHTML = `
       <div class="rev-stu-info">
         <div class="rev-stu-head">${escapeHtmlSafe(o.no)} · ${escapeHtmlSafe(o.ad)}</div>
         <div class="rev-stu-sub">${escapeHtmlSafe(o.sube)} · ${escapeHtmlSafe(o.grup)}</div>
+        ${teacherInfoHtml}
         <div class="rev-badges">${v1Badge}${v1AnkBadge}${v2LockBadge}${v2ViewBadge}</div>
       </div>
       <div class="rev-actions">
         <button type="button" class="btn-ghost-v1">👁️ V1 İncele</button>
         <button type="button" class="btn-ghost-v2">👁️ V2 İncele</button>
-      </div>`;
+      </div>
+      ${teacherCmdHtml}`;
+
     card.querySelector(".btn-ghost-v1").addEventListener("click", (ev) => openGhostV1(o, ev.currentTarget));
     card.querySelector(".btn-ghost-v2").addEventListener("click", (ev) => openGhostV2(o, ev.currentTarget));
+
+    if (teacher) {
+      card.querySelector(".btn-tcmd-copy").addEventListener("click", async (ev) => {
+        const b = ev.currentTarget;
+        const msg = buildStudentShareMessage(o);
+        const ok = await copyTextToClipboard(msg);
+        if (ok) {
+          const old = b.textContent;
+          b.textContent = "✓ Kopyalandı";
+          showTeacherToast(`${o.ad} şifre mesajı panoya kopyalandı.`);
+          setTimeout(() => { b.textContent = old; }, 1600);
+        } else {
+          showTeacherToast("Panoya kopyalanamadı.");
+        }
+      });
+
+      card.querySelector(".btn-tcmd-pin").addEventListener("click", async (ev) => {
+        const b = ev.currentTarget;
+        const hedefDurum = !Boolean(o.sifre_verildi);
+        b.disabled = true;
+        b.textContent = "Kaydediliyor...";
+        try {
+          const res = await postTeacherStudentUpdate({
+            ogrenci_no: o.no,
+            sifre_verildi: hedefDurum
+          });
+          syncStudentLocalRecord(res.ogrenci);
+          renderReviewerPanel();
+          showTeacherToast(hedefDurum ? `${o.ad}: Şifre Verildi ✓` : `${o.ad}: Şifre Verilmedi olarak güncellendi`);
+        } catch (ex) {
+          showTeacherToast("Kayıt hatası: " + String(ex && ex.message || ex));
+          renderReviewerPanel();
+        }
+      });
+
+      card.querySelector(".btn-tcmd-edit").addEventListener("click", () => openTeacherEditModal(o));
+    }
+
     listEl.appendChild(card);
   });
 }
@@ -2464,12 +3218,41 @@ async function fetchReviewerPanel(kod) {
   return data;
 }
 
+function activateReviewerSession(kod, data) {
+  reviewerState.kod = kod;
+  reviewerState.data = data;
+  reviewerState.filter = "all";
+  reviewerState.groupFilter = "all";
+  reviewerState.subeFilter = "all";
+  reviewerState.query = "";
+  reviewerState.vaultOpen = false;
+  document.getElementById("revSearchInput").value = "";
+  const grpSel = document.getElementById("revGroupSelect");
+  if (grpSel) grpSel.value = "all";
+  populateSubeFilterOptions();
+  document.querySelectorAll("#revFilterChips .rev-chip").forEach((c) => {
+    c.classList.toggle("active", c.dataset.filter === "all");
+  });
+
+  const modal = document.getElementById("reviewerLoginModal");
+  modal.classList.remove("open");
+  modal.setAttribute("aria-hidden", "true");
+  document.getElementById("loginScreen").style.display = "none";
+  document.getElementById("portalApp").style.display = "none";
+  const panel = document.getElementById("reviewerPanel");
+  panel.classList.add("active");
+  panel.setAttribute("aria-hidden", "false");
+  renderReviewerPanel();
+}
+
 document.getElementById("btnOpenReviewerLogin").addEventListener("click", () => {
   const modal = document.getElementById("reviewerLoginModal");
   const err = document.getElementById("reviewerLoginErr");
   const inp = document.getElementById("inpReviewerCode");
+  const chk = document.getElementById("chkRememberReviewer");
   if (err) err.style.display = "none";
   if (inp) inp.value = "";
+  if (chk) chk.checked = false;
   modal.classList.add("open");
   modal.setAttribute("aria-hidden", "false");
   if (inp) setTimeout(() => inp.focus(), 60);
@@ -2484,6 +3267,7 @@ document.getElementById("btnReviewerCancel").addEventListener("click", () => {
 document.getElementById("reviewerLoginForm").addEventListener("submit", async (e) => {
   e.preventDefault();
   const inp = document.getElementById("inpReviewerCode");
+  const chk = document.getElementById("chkRememberReviewer");
   const err = document.getElementById("reviewerLoginErr");
   const btn = document.getElementById("btnReviewerSubmit");
   const kod = (inp.value || "").trim().toUpperCase();
@@ -2494,24 +3278,14 @@ document.getElementById("reviewerLoginForm").addEventListener("submit", async (e
   btn.textContent = "Doğrulanıyor...";
   try {
     const data = await fetchReviewerPanel(kod);
-    reviewerState.kod = kod;
-    reviewerState.data = data;
-    reviewerState.filter = "all";
-    reviewerState.query = "";
-    document.getElementById("revSearchInput").value = "";
-    document.querySelectorAll("#revFilterChips .rev-chip").forEach((c) => {
-      c.classList.toggle("active", c.dataset.filter === "all");
-    });
-
-    const modal = document.getElementById("reviewerLoginModal");
-    modal.classList.remove("open");
-    modal.setAttribute("aria-hidden", "true");
-    document.getElementById("loginScreen").style.display = "none";
-    document.getElementById("portalApp").style.display = "none";
-    const panel = document.getElementById("reviewerPanel");
-    panel.classList.add("active");
-    panel.setAttribute("aria-hidden", "false");
-    renderReviewerPanel();
+    try {
+      if (chk && chk.checked) {
+        localStorage.setItem(REVIEWER_REMEMBER_KEY, kod);
+      } else {
+        localStorage.removeItem(REVIEWER_REMEMBER_KEY);
+      }
+    } catch (_) {}
+    activateReviewerSession(kod, data);
   } catch (ex) {
     err.textContent = String(ex && ex.message || "Görevli kodu doğrulanamadı.");
     err.style.display = "block";
@@ -2528,7 +3302,9 @@ document.getElementById("btnRevRefresh").addEventListener("click", async (e) => 
   btn.textContent = "Yenileniyor...";
   try {
     reviewerState.data = await fetchReviewerPanel(reviewerState.kod);
+    populateSubeFilterOptions();
     renderReviewerPanel();
+    showTeacherToast("Liste güncellendi.");
   } catch (ex) {
     alert("Liste yenilenirken hata oluştu: " + String(ex && ex.message || ex));
   } finally {
@@ -2538,8 +3314,11 @@ document.getElementById("btnRevRefresh").addEventListener("click", async (e) => 
 });
 
 document.getElementById("btnRevLogout").addEventListener("click", () => {
+  try { localStorage.removeItem(REVIEWER_REMEMBER_KEY); } catch (_) {}
+  closeTeacherEditModal();
   reviewerState.kod = null;
   reviewerState.data = null;
+  reviewerState.vaultOpen = false;
   state.ghostMode = false;
   window.__HAYALET_MOD__ = false;
   const panel = document.getElementById("reviewerPanel");
@@ -2556,10 +3335,83 @@ document.getElementById("revFilterChips").addEventListener("click", (e) => {
   renderReviewerPanel();
 });
 
+document.getElementById("revGroupSelect").addEventListener("change", (e) => {
+  reviewerState.groupFilter = e.target.value || "all";
+  renderReviewerPanel();
+});
+
+document.getElementById("revSubeSelect").addEventListener("change", (e) => {
+  reviewerState.subeFilter = e.target.value || "all";
+  renderReviewerPanel();
+});
+
 document.getElementById("revSearchInput").addEventListener("input", (e) => {
   reviewerState.query = e.target.value || "";
   renderReviewerPanel();
 });
+
+document.getElementById("btnToggleVault").addEventListener("click", () => {
+  reviewerState.vaultOpen = !reviewerState.vaultOpen;
+  renderTeacherVault();
+});
+
+document.getElementById("btnTeacherPrintList").addEventListener("click", triggerTeacherListPrint);
+
+document.getElementById("btnTeacherEditCancel").addEventListener("click", closeTeacherEditModal);
+document.getElementById("teacherEditModal").addEventListener("click", (e) => {
+  if (e.target === e.currentTarget) closeTeacherEditModal();
+});
+
+document.getElementById("teacherEditForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (!reviewerState.editingNo || !isTeacherSession()) return;
+  const btn = document.getElementById("btnTeacherEditSave");
+  const errEl = document.getElementById("teacherEditErr");
+  const telVal = cleanPhoneDigits(document.getElementById("editStuTel").value);
+  const verVal = document.getElementById("editStuVerildi").checked;
+  const grpVal = document.getElementById("editStuGrup").value;
+  const notVal = document.getElementById("editStuNot").value.trim();
+
+  if (errEl) errEl.style.display = "none";
+  btn.disabled = true;
+  btn.textContent = "Kaydediliyor...";
+  try {
+    const res = await postTeacherStudentUpdate({
+      ogrenci_no: reviewerState.editingNo,
+      telefon: telVal,
+      sifre_verildi: verVal,
+      grup: grpVal,
+      not: notVal
+    });
+    syncStudentLocalRecord(res.ogrenci);
+    closeTeacherEditModal();
+    renderReviewerPanel();
+    showTeacherToast("Öğrenci bilgileri kaydedildi ✓");
+  } catch (ex) {
+    if (errEl) {
+      errEl.textContent = String(ex && ex.message || "Güncelleme kaydedilemedi.");
+      errEl.style.display = "block";
+    }
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Kaydet";
+  }
+});
+
+// Kayıtlı "Bu cihazda beni hatırla" oturumu varsa otomatik aç
+(async function restoreRememberedReviewer() {
+  let savedKod = "";
+  try {
+    savedKod = (localStorage.getItem(REVIEWER_REMEMBER_KEY) || "").trim().toUpperCase();
+  } catch (_) {}
+  if (!savedKod) return;
+  try {
+    const data = await fetchReviewerPanel(savedKod);
+    activateReviewerSession(savedKod, data);
+  } catch (_) {
+    // Sunucu/kod geçersizse sessizce giriş ekranında kal
+  }
+})();
 </script>
 </body>
 </html>
